@@ -1,0 +1,150 @@
+{
+  "id": "h24_legacy",
+  "name": "Hospital 24/7 · Perfil legado",
+  "version": "1.0.0",
+  "description": "Variante de demostración que prioriza PID-2 (identificador legado) y recurre a PID-3 si no está informado. Mantiene el resto de mappings del perfil estándar.",
+  "rules": [
+    {
+      "resourceType": "Patient",
+      "target": "identifier[0].value",
+      "source": "PID-2.1",
+      "fallback": "PID-3.1",
+      "transform": "trim",
+      "description": "Identificador legado con fallback a identificador hospitalario"
+    },
+    {
+      "resourceType": "Patient",
+      "target": "name[0].family",
+      "source": "PID-5.1",
+      "transform": "trim",
+      "description": "Apellido"
+    },
+    {
+      "resourceType": "Patient",
+      "target": "name[0].given[0]",
+      "source": "PID-5.2",
+      "transform": "trim",
+      "description": "Nombre"
+    },
+    {
+      "resourceType": "Patient",
+      "target": "birthDate",
+      "source": "PID-7",
+      "transform": "hl7_date",
+      "description": "Fecha de nacimiento"
+    },
+    {
+      "resourceType": "Patient",
+      "target": "gender",
+      "source": "PID-8",
+      "transform": "gender",
+      "description": "Sexo administrativo"
+    },
+    {
+      "resourceType": "Encounter",
+      "target": "location[0].location.reference",
+      "source": "PV1-3",
+      "transform": "location_ref",
+      "description": "Ubicación del episodio"
+    },
+    {
+      "resourceType": "ServiceRequest",
+      "target": "code.coding[0].code",
+      "source": "OBR-4.1",
+      "transform": "trim",
+      "description": "Código de prueba solicitada"
+    },
+    {
+      "resourceType": "ServiceRequest",
+      "target": "code.coding[0].display",
+      "source": "OBR-4.2",
+      "transform": "trim",
+      "description": "Descripción de prueba solicitada"
+    },
+    {
+      "resourceType": "Observation",
+      "target": "code.coding[0].code",
+      "source": "OBX-3.1",
+      "transform": "trim",
+      "description": "Código de observación de laboratorio"
+    },
+    {
+      "resourceType": "Observation",
+      "target": "code.coding[0].display",
+      "source": "OBX-3.2",
+      "transform": "trim",
+      "description": "Descripción de observación de laboratorio"
+    },
+    {
+      "resourceType": "MedicationRequest",
+      "target": "medicationCodeableConcept.coding[0].code",
+      "source": "RXE-2.1",
+      "transform": "trim",
+      "description": "Código de medicamento simulado"
+    },
+    {
+      "resourceType": "MedicationRequest",
+      "target": "medicationCodeableConcept.coding[0].display",
+      "source": "RXE-2.2",
+      "transform": "trim",
+      "description": "Descripción de medicamento simulado"
+    },
+    {
+      "resourceType": "MedicationDispense",
+      "target": "medicationCodeableConcept.coding[0].code",
+      "source": "RXD-2.1",
+      "transform": "trim",
+      "description": "Código dispensado"
+    },
+    {
+      "resourceType": "MedicationDispense",
+      "target": "medicationCodeableConcept.coding[0].display",
+      "source": "RXD-2.2",
+      "transform": "trim",
+      "description": "Descripción dispensada"
+    },
+    {
+      "resourceType": "Appointment",
+      "target": "description",
+      "source": "SCH-7.2",
+      "transform": "trim",
+      "description": "Motivo de la cita"
+    },
+    {
+      "resourceType": "Appointment",
+      "target": "start",
+      "source": "AIS-4",
+      "transform": "hl7_datetime",
+      "description": "Inicio programado"
+    },
+    {
+      "resourceType": "Appointment",
+      "target": "end",
+      "source": "SCH-11.2",
+      "transform": "hl7_datetime",
+      "description": "Fin programado"
+    },
+    {
+      "resourceType": "Appointment",
+      "target": "participant[0].actor.reference",
+      "source": "PID-2.1",
+      "transform": "patient_ref",
+      "description": "Paciente citado",
+      "fallback": "PID-3.1"
+    },
+    {
+      "resourceType": "Appointment",
+      "target": "participant[1].actor.reference",
+      "source": "AIP-3",
+      "transform": "practitioner_ref",
+      "description": "Profesional asignado"
+    },
+    {
+      "resourceType": "Appointment",
+      "target": "participant[2].actor.reference",
+      "source": "PV1-3",
+      "transform": "location_ref",
+      "description": "Ubicación de la cita"
+    }
+  ]
+}

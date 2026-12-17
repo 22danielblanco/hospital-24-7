@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#102631" />
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
+  <meta name="description" content="Hospital 24/7 · Simulador hospitalario multiagente e interoperabilidad HL7/FHIR." />
+  <title>Hospital 24/7 · Plataforma de operaciones</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="stylesheet" href="/static/theme.css" />
+  <link rel="stylesheet" href="/static/planta.css" />
+  <link rel="stylesheet" href="/static/areas.css" />
+<link rel="stylesheet" href="/static/mini/game.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">H<span>+</span></div><div><strong>HOSPITAL 24/7</strong><small>SIMULATION SYSTEM</small></div></div>
+      <div class="sidebar-label">PLATAFORMA</div>
+      <nav class="nav-list" aria-label="Navegación principal">
+        <div class="nav-group"><div class="nav-group-label">HOSPITAL</div>
+<button class="nav-item active" data-view="hospital" title="Hospital virtual"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V5.8A1.8 1.8 0 0 1 5.8 4h12.4A1.8 1.8 0 0 1 20 5.8V20M2.5 20h19M9 4v5h6V4M12 11v5m-2.5-2.5h5"/></svg></span><span class="nav-label">Hospital virtual</span></button>
+<button class="nav-item" data-view="office" title="Mi despacho"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8m-8 4h5"/></svg></span><span class="nav-label">Mi despacho</span><span class="nav-count" id="office-count">0</span><span class="nav-dot" id="approval-dot"></span></button>
+<button class="nav-item" data-view="agents" title="Agentes y comités"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 1.7 6.3L20 10l-6.3 1.7L12 18l-1.7-6.3L4 10l6.3-1.7L12 2Z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg></span><span class="nav-label">Agentes y comités</span><span class="nav-count" id="mission-count">0</span></button>
+</div>
+<div class="nav-group"><div class="nav-group-label">GESTIÓN</div>
+<button class="nav-item" data-view="operations" title="Camas y agenda"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v14M3 14h18v5M3 10h5a3 3 0 0 1 3 3v1m0 0V9h6a4 4 0 0 1 4 4v1"/></svg></span><span class="nav-label">Camas y agenda</span></button>
+<button class="nav-item" data-view="pharmacy" title="Farmacia"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 4.2a5 5 0 0 1 7.1 0l4.5 4.5a5 5 0 0 1-7.1 7.1l-4.5-4.5a5 5 0 0 1 0-7.1Z"/><path d="m10 6 8 8"/></svg></span><span class="nav-label">Farmacia</span></button>
+<button class="nav-item" data-view="tasks" title="Tareas"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12"/><path d="m3 6 1.5 1.5L7 5m-4 7 1.5 1.5L7 11m-4 7 1.5 1.5L7 17"/></svg></span><span class="nav-label">Tareas</span><span class="nav-count" id="task-count">0</span></button>
+<button class="nav-item" data-view="incidents" title="Incidencias y práctica"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4m0 1c5-4 9 4 14 0v10c-5 4-9-4-14 0"/><path d="M5 9c5-4 9 4 14 0"/></svg></span><span class="nav-label">Incidencias y práctica</span><span class="nav-count" id="incident-count">0</span></button>
+</div>
+<div class="nav-group"><div class="nav-group-label">ANÁLISIS</div>
+<button class="nav-item" data-view="command" title="Resumen y registro"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg></span><span class="nav-label">Resumen y registro</span></button>
+<button class="nav-item" data-view="hl7" title="HL7 y FHIR"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 4 8l4 4m8-8 4 4-4 4M14 3l-4 18"/></svg></span><span class="nav-label">HL7 y FHIR</span><span class="nav-count" id="hl7-count">0</span></button>
+</div>
+</nav>
+      <div class="sidebar-bottom">
+        <div class="local-card"><div class="local-head"><span class="pulse-dot"></span><strong>Entorno local</strong></div><p>Sin APIs externas ni servicios de pago.</p><div class="local-meta"><span>LLM</span><b id="llm-label">Comprobando…</b></div><div class="local-meta"><span>Orquestación</span><b id="graph-label">LangGraph</b></div></div>
+        <div class="sidebar-version">BUILD 1.0.0 · LOCAL PLATFORM</div>
+      </div>
+    </aside>
+    <button class="sidebar-scrim" id="sidebar-scrim" type="button" aria-label="Cerrar navegación"></button>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-leading">
+          <button class="icon-btn sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Contraer navegación" aria-expanded="true" title="Contraer navegación"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+          <div class="crumb"><span>HOSPITAL 24/7</span><i>/</i><strong id="view-title">Hospital virtual</strong></div>
+        </div>
+        <div class="top-actions"><div class="connection" id="connection-status" role="status" aria-live="polite"><span class="pulse-dot" id="connection-dot"></span><span id="connection-label">CONECTANDO…</span></div><button class="btn btn-ghost help-open-btn" id="help-open-btn" aria-label="Guía de uso" title="Guía de uso" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.3 1.7c-1.1 1.1-1.9 1.4-1.9 3M12 17.5h.01"/></svg><span>Guía de uso</span></button><button class="btn btn-ghost" id="reset-btn" aria-label="Reiniciar simulación" title="Reiniciar simulación"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M20 12a8 8 0 1 1-2.3-5.7L20 9"/></svg><span>Reiniciar</span></button><button class="btn btn-primary" id="start-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z"/></svg><span>Iniciar simulación</span></button></div>
+      </header>
+
+      <section class="view active" id="view-hospital">
+        <div id="planta" class="playing3">
+          <div class="ph"><h1>Hospital virtual</h1><div id="pstatus"></div><button id="pdesk" data-p="desk">Mi despacho</button><button id="plegacy" aria-pressed="true">Vista ilustrada</button></div>
+          <div class="tbar">
+            <div id="tconfig"><label>Modalidad <select id="longMode"><option value="adaptive" selected>Atención adaptativa</option><optgroup label="Ejercicios con rutas fijas"><option value="random">Práctica de ADT</option><option value="story">Historia longitudinal</option><option value="single">Turno por especialidades</option></optgroup></select></label><label>Turno <select id="tsize"><option value="0">Caso guiado · Alex</option><option value="1">1 paciente</option><option value="2" >2 pacientes</option><option value="3" >3 pacientes</option><option value="4" >4 pacientes</option><option value="5" >5 pacientes</option><option value="6" >6 pacientes</option><option value="7" >7 pacientes</option><option value="8" >8 pacientes</option><option value="9" >9 pacientes</option><option value="10" >10 pacientes</option><option value="11" >11 pacientes</option><option value="12" selected>12 pacientes</option><option value="13" >13 pacientes</option><option value="14" >14 pacientes</option><option value="15" >15 pacientes</option><option value="16" >16 pacientes</option><option value="17" >17 pacientes</option><option value="18" >18 pacientes</option><option value="19" >19 pacientes</option><option value="20" >20 pacientes</option><option value="21" >21 pacientes</option><option value="22" >22 pacientes</option><option value="23" >23 pacientes</option><option value="24" >24 pacientes</option></select></label>
+              <label id="rateLabel">Ritmo <select id="rate"><option value="slow">Tranquilo</option><option value="variable" selected>Variable</option><option value="busy">Intenso</option></select></label>
+              <label id="patternLabel">Primera llegada <select id="pattern"><option value="mixed">Al azar</option><option value="transfer">Urgencias → UCI → planta · A06 y A02</option><option value="cancel">Anular ingreso · A11</option><option value="reopen">Reabrir tras el alta · A13</option><option value="delay">Revisar previsión de alta · A16 y A25</option></select></label>
+              <label id="complexLabel">Casos <select id="complexity"><option value="varied">Variados</option><option value="complex">Mayor complejidad</option></select></label>
+              <label id="seedLabel">Semilla <input id="seed" placeholder="Aleatoria" inputmode="numeric" maxlength="9" title="Repite las llegadas con el mismo ritmo y semilla"></label>
+              <div id="intake">
+                <strong>Primera persona</strong>
+                <label>Entrada <select id="portal"><option value="auto">Al azar</option><option value="urgencias">Urgencias</option><option value="family">Atención primaria</option><option value="specialist">Consulta especializada</option></select></label>
+                <label>Motivo <select id="complaint"><option value="auto">Al azar</option><option value="knee">Dolor de rodilla</option><option value="heart">Palpitaciones</option><option value="lung">Tos persistente</option><option value="nerve">Episodio de desconexión</option><option value="mass">Estudio de un nódulo</option><option value="skin">Lesión cutánea</option><option value="blood">Cansancio persistente</option><option value="eye">Visión borrosa</option><option value="ear">Pérdida de audición</option></select></label>
+                <label id="prio" hidden>Triaje <select id="level"><option value="0">Al valorar</option><option value="1">Nivel 1</option><option value="2">Nivel 2</option><option value="3">Nivel 3</option><option value="4">Nivel 4</option><option value="5">Nivel 5</option></select></label>
+                <label><input id="handsOn" type="checkbox"> Elegir los resultados simulados</label>
+              </div>
+              <label id="firstLabel">Primer caso <select id="tfirst"><option value="0">Cirugía · hernia</option><option value="1">Urgencias · traumatismo</option><option value="2">Primaria · seguimiento cardíaco</option><option value="3">Hospital de día · sesión programada</option><option value="4">Neurología · estudio EEG</option><option value="5">Primaria · revisión con analítica</option><option value="6">Urgencias · valoración cardiológica</option><option value="7">Cirugía · artroscopia</option><option value="8">Radiología · tórax</option><option value="9">Hospital de día · control analítico</option><option value="10">Primaria · derivación a rehabilitación</option><option value="11">Cardiología · control ECG</option><option value="12">UCI · Vigilancia intensiva</option><option value="13">Neumología · Espirometría</option><option value="14">Nefrología · Hemodiálisis</option><option value="15">Oncología · Consulta oncológica</option><option value="16">Anatomía patológica · Histología</option><option value="17">Hematología · Frotis sanguíneo</option><option value="18">Oftalmología · Fondo de ojo</option><option value="19">Otorrinolaringología · Audiometría</option><option value="20">Dermatología · Dermatoscopia</option><option value="">Planta clásica · hasta 8</option></select></label></div>
+            <span id="tintro">Pulsa Iniciar para ver cómo se coordina el equipo.</span>
+            <div id="tcontrols" hidden><button id="tpause"></button><button data-t="step">Avanzar un paso</button><select aria-label="Velocidad" id="tspeed"><option value="0.5">0,5×</option><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select>
+            <button id="treplay">Repetir recorrido</button><input id="tslider" type="range" min="0" aria-label="Paso del recorrido"><span id="tclock"></span><button id="tlive" hidden>Volver al turno</button></div>
+          </div>
+          <div id="pworkspace">
+            <div id="inflow" class="tbar" hidden>
+              <div id="groupStats"></div><div id="waves" aria-label="Grupos por orden de llegada"></div>
+              <select id="liveRate" aria-label="Ritmo de llegadas"></select>
+              <button data-t="group">+ Adelantar grupo</button><button data-t="finish" title="Atender solo a quienes ya han llegado">Cerrar entradas</button>
+            </div><div id="healthbar" role="status" hidden></div><div class="tbar floorbar"><button data-floor="0">PB · Hospital general</button><button data-floor="1">P1 · Especialidades</button><button data-floor="2">P2 · UCI y consultas</button><button data-floor="auto">Seguir paciente</button><select id="tjump" aria-label="Cambiar de paciente" hidden></select><button id="ttrace" hidden>Ver HL7 y FHIR ↓</button></div>
+            <div id="story" hidden></div><div class="pgrid">
+              <div class="pworld">
+                <div id="doll">
+                  <div id="gameTools">
+                    <strong id="level3">Hospital 3D</strong>
+                    <button data-cam="out" title="Alejar" aria-label="Alejar">−</button>
+                    <button data-cam="in" title="Acercar" aria-label="Acercar">+</button>
+                    <button data-cam="left" title="Girar a la izquierda" aria-label="Girar a la izquierda">↶</button>
+                    <button data-cam="right" title="Girar a la derecha" aria-label="Girar a la derecha">↷</button>
+                    <button data-cam="home">Vista general</button>
+                    <button data-cam="names" aria-pressed="true">Rótulos</button>
+                    <button data-cam="light" aria-pressed="false" title="Cambiar la luz del hospital">Atardecer</button>
+                    <button data-cam="expand">Ampliar</button>
+                  </div>
+                  <div id="gameWindow"><canvas id="gameCanvas" tabindex="0" aria-label="Hospital 3D. Flechas para desplazar, más y menos para ampliar."></canvas><div id="gameTags"></div></div>
+                  <div id="dispatch"><b>3D</b><span>Preparando la planta…</span></div>
+                </div>
+                <div class="pviewport"><div id="pmap"><div id="prooms"></div><div id="pactors"></div><svg id="pmail" viewBox="0 0 900 600" aria-hidden="true"></svg></div></div>
+                <div id="pcaption"></div>
+              </div>
+              <div class="pside"><div class="ptabs"><button data-p="live">Turno</button><button data-p="team">Equipo</button><button data-p="log">Diario</button></div>
+                <div id="pinfo"></div><div id="tside" hidden></div>
+              </div>
+            </div>
+            <div id="ppatients"></div>
+            <div id="ptrace"></div>
+          </div>
+        </div>
+        <div class="page-heading"><div><div class="eyebrow">CENTRO DE OPERACIONES</div><h1>Hospital en tiempo real</h1><p>Observa cómo los agentes coordinan la actividad hospitalaria.</p></div><div class="scenario-pill"><span class="scenario-dot"></span><span id="simulation-status">EN ESPERA</span><small id="simulation-step">Preparado para iniciar</small></div></div>
+        <div class="hospital-scene-panel panel">
+          <div class="hospital-scene-heading">
+            <div><div class="scene-kicker">PLANTA PRINCIPAL · VISTA OPERATIVA</div><h2>Hospital virtual</h2><p>Personal, pacientes y recursos se desplazan por un circuito asistencial trazable.</p></div>
+            <div class="scene-toolbar">
+              <span class="scene-live-state" id="scene-live-state"><i></i><b>SIMULACIÓN EN ESPERA</b></span>
+              <button class="scene-tool-btn" id="scene-zoom-out" type="button" title="Alejar" aria-label="Alejar">−</button>
+              <span class="scene-zoom-level" id="scene-zoom-level" aria-live="polite">100%</span>
+              <button class="scene-tool-btn" id="scene-zoom-in" type="button" title="Acercar" aria-label="Acercar">+</button>
+              <button class="scene-tool-btn scene-fit-btn" id="scene-fit" type="button">Ver todo</button>
+              <button class="scene-tool-btn scene-projection-btn active" id="scene-projection-toggle" type="button" aria-pressed="true" title="Cambiar entre vista arquitectónica 2.5D y plano técnico">Vista 2.5D</button>
+              <button class="scene-tool-btn scene-tour-btn" id="scene-tour-toggle" type="button" aria-pressed="false" title="Recorrido visual guiado por las áreas del hospital">Recorrido guiado</button>
+              <button class="scene-tool-btn scene-center-btn" id="scene-center-selected" type="button" title="Centrar el elemento seleccionado">Centrar selección</button>
+              <button class="scene-tool-btn scene-follow-btn" id="scene-follow" type="button" aria-pressed="false">Seguir actividad</button>
+              <button class="scene-tool-btn scene-motion-btn" id="scene-motion-toggle" type="button" aria-pressed="false" title="Pausar solo el movimiento visual; el backend continúa funcionando">Pausar animación</button>
+              <button class="scene-tool-btn scene-immersive-btn" id="scene-immersive" type="button">Modo inmersivo</button>
+              <button class="scene-tool-btn scene-presentation-btn" id="scene-presentation-toggle" type="button" aria-pressed="false" title="Abrir una presentación a pantalla completa del gemelo hospitalario">Presentar hospital</button>
+            </div>
+          </div>
+          <div class="scene-control-strip" role="group" aria-label="Capas visibles del plano">
+            <span class="scene-control-label">CAPAS DEL PLANO</span>
+            <button class="scene-layer-toggle active" type="button" data-scene-filter="agents" aria-pressed="true"><i class="layer-dot layer-agent"></i>Agentes</button>
+            <button class="scene-layer-toggle active" type="button" data-scene-filter="patients" aria-pressed="true"><i class="layer-dot layer-patient"></i>Pacientes</button>
+            <button class="scene-layer-toggle active" type="button" data-scene-filter="routes" aria-pressed="true"><i class="layer-dot layer-route"></i>Circuitos</button>
+            <button class="scene-layer-toggle active" type="button" data-scene-filter="communications" aria-pressed="true"><i class="layer-dot layer-communication"></i>Comunicaciones</button>
+            <button class="scene-layer-toggle active" type="button" data-scene-filter="labels" aria-pressed="true"><i class="layer-dot layer-label"></i>Etiquetas</button>
+            <span class="scene-control-hint">Selecciona una sala, un profesional o un paciente para inspeccionarlo</span>
+          </div>
+          <div class="scene-hud-row">
+            <div class="scene-hud scene-hud-left" id="scene-hud-left"><div class="scene-hud-empty">Esperando actividad clínica…</div></div>
+            <div class="scene-hud scene-hud-right" id="scene-hud-right"><div class="scene-hud-empty">Pulsa <b>Iniciar simulación</b> para animar el hospital.</div></div>
+          </div>
+          <div class="hospital-scene-viewport" id="hospital-scene-viewport">
+            <div class="scene-minimap" id="scene-minimap" aria-label="Navegador del plano. Pulsa una zona para centrarla.">
+              <svg viewBox="0 0 1600 940" preserveAspectRatio="none" role="img" aria-label="Vista general del hospital">
+                <defs><clipPath id="miniIsoClip"><polygon points="641,78 1400,574 964,860 205,363"/></clipPath></defs>
+                <rect x="20" y="18" width="1560" height="900" rx="25" class="minimap-building"/>
+                <rect x="55" y="125" width="1490" height="235" rx="12" class="minimap-rooms"/>
+                <rect x="55" y="385" width="1490" height="90" rx="12" class="minimap-corridor"/>
+                <rect x="55" y="500" width="1490" height="355" rx="12" class="minimap-rooms"/>
+                <path d="M55 242H1545M55 680H1545" class="minimap-lines"/>
+                <polygon class="minimap-iso-building" points="641,78 1400,574 964,860 205,363"/>
+                <path class="minimap-iso-corridor" d="M428 219L1185 696"/>
+                <rect id="scene-minimap-window" x="0" y="0" width="1600" height="940" rx="12" class="minimap-window"/>
+              </svg>
+              <span>VISTA GENERAL</span>
+            </div>
+            <svg id="hospital-scene" viewBox="0 0 1600 940" role="img" aria-label="Plano hospitalario 2.5D interactivo con áreas asistenciales, agentes y pacientes" preserveAspectRatio="xMidYMid meet">
+              <g id="hospital-static-layer"></g>
+              <g id="hospital-route-layer"></g>
+              <g id="hospital-iso-static-layer" style="display:none"></g>
+              <g id="hospital-iso-route-layer" style="display:none"></g>
+              <g id="hospital-focus-layer"></g>
+              <g id="hospital-trail-layer"></g>
+              <g id="hospital-communication-layer"></g>
+              <g id="hospital-patient-layer"></g>
+              <g id="hospital-artifact-layer"></g>
+              <g id="hospital-agent-layer"></g>
+            </svg>
+          </div>
+          <section class="scene-team-rail" aria-label="Equipo de agentes del hospital">
+            <div class="scene-team-rail-head">
+              <div><span class="scene-team-kicker">EQUIPO OPERATIVO</span><h3>Agentes en el hospital</h3><p>Selecciona un especialista para localizarlo y consultar su intervención.</p></div>
+              <span class="scene-team-summary" id="scene-team-summary">Esperando conexión con los agentes</span>
+            </div>
+            <div class="scene-team-cards" id="scene-team-cards" aria-live="polite"><div class="scene-team-empty">Los especialistas aparecerán aquí al conectar con el simulador.</div></div>
+          </section>
+          <section class="scene-patient-rail" id="scene-patient-rail" aria-label="Pacientes y circuitos asistenciales">
+            <div class="scene-patient-rail-head">
+              <div><span class="scene-patient-kicker">TRAZABILIDAD ASISTENCIAL</span><h3>Pacientes en circuito</h3><p>Estado y progreso de los episodios publicados por el simulador.</p></div>
+              <span class="scene-patient-summary" id="scene-patient-summary">Esperando episodios</span>
+            </div>
+            <div class="scene-patient-cards" id="scene-patient-cards" aria-live="polite"><div class="scene-patient-empty">Los pacientes aparecerán cuando se inicie un escenario.</div></div>
+          </section>
+          <div class="scene-event-strip" id="scene-event-strip" aria-live="polite"><span class="scene-event-empty">El registro de actividad aparecerá aquí cuando empiece la simulación.</span></div>
+          <section class="scene-inspector" id="scene-inspector" aria-live="polite" hidden>
+            <div class="scene-inspector-icon" id="scene-inspector-icon">⌖</div>
+            <div class="scene-inspector-copy" id="scene-inspector-copy"><small>INSPECTOR DEL HOSPITAL</small><strong>Selecciona un elemento del plano</strong><span>Consulta el estado operativo y los elementos asociados.</span></div>
+            <div class="scene-inspector-facts" id="scene-inspector-facts"></div>
+            <button class="scene-inspector-close" id="scene-inspector-close" type="button" aria-label="Cerrar inspector" title="Cerrar inspector">×</button>
+          </section>
+          <div class="scene-footer">
+            <div class="scene-legend"><span><i class="legend-agent"></i> Agentes</span><span><i class="legend-patient"></i> Pacientes</span><span><i class="legend-flow"></i> Circuitos</span><span><i class="legend-alert"></i> Revisión / alerta</span></div>
+            <div class="scene-footer-meta"><span><b id="agent-active-count">0</b> agentes activos</span><span><b id="patient-flow-count">0</b> pacientes en circuito</span><span><b id="event-count">0</b> eventos</span></div>
+          </div>
+        </div>
+
+        <div class="overview-kpis" aria-label="Indicadores principales">
+          <article class="overview-kpi"><span class="overview-kpi-icon teal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V8l9-5 9 5v12M8 20v-6h8v6M12 3v5m-2.5-2.5h5"/></svg></span><div><small>Ocupación</small><strong id="overview-occupancy">—</strong><span id="overview-beds-note">Camas del hospital</span></div><span class="kpi-trend">CAPACIDAD</span></article>
+          <article class="overview-kpi"><span class="overview-kpi-icon blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><div><small>Tareas activas</small><strong id="overview-active-tasks">—</strong><span id="overview-tasks-note">En cola o ejecución</span></div><span class="kpi-trend">WORKFLOW</span></article>
+          <article class="overview-kpi"><span class="overview-kpi-icon violet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8m-8 4h8m-8 3h4"/></svg></span><div><small>Mensajes HL7</small><strong id="overview-hl7-total">—</strong><span id="overview-hl7-note">Procesados en la sesión</span></div><span class="kpi-trend">INTEROP</span></article>
+          <article class="overview-kpi"><span class="overview-kpi-icon amber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 22 20H2L12 3Z"/><path d="M12 9v5m0 3h.01"/></svg></span><div><small>Señales activas</small><strong id="overview-open-signals">—</strong><span id="overview-signals-note">Radar proactivo</span></div><span class="kpi-trend">MONITOR</span></article>
+        </div>
+
+        <div class="hospital-flow-grid">
+          <div class="panel patient-flow-panel">
+            <div class="panel-head"><div><strong>Recorrido de pacientes</strong><small>Seguimiento por etapas · estado sincronizado con el backend</small></div><span class="tiny-tag" id="patient-flow-status">SIN ACTIVIDAD</span></div>
+            <div id="patient-flow-list" class="patient-flow-list"><div class="empty-state">Inicia la simulación para ver llegadas y circuitos de pacientes.</div></div>
+            <div class="patient-flow-disclaimer">El paciente principal está vinculado al episodio FHIR/HL7. Los tres recorridos adicionales son tráfico sintético demostrativo: generan eventos trazables, pero no crean episodios clínicos ni modifican camas o inventario. Las ocho camas del plano reflejan el estado del módulo de camas del backend (disponible, ocupada, limpieza o bloqueada). Los recorridos demostrativos no reservan ni modifican camas.</div>
+          </div>
+          <div class="panel agents-panel">
+            <div class="panel-head"><div><strong>Equipo hospitalario</strong><small>Selecciona un profesional para inspeccionar su actividad</small></div><span class="tiny-tag">8 AGENTES + QA</span></div>
+            <div id="agent-list" class="agent-list"></div>
+          </div>
+        </div>
+
+        <div class="hospital-detail-grid">
+          <div class="panel hospital-agent-panel"><div class="panel-head"><div><strong>Actividad del agente seleccionado</strong><small>Tarea, ubicación, último movimiento y siguiente acción</small></div><span class="tiny-tag">EN FOCO</span></div><div id="hospital-agent-spotlight" class="hospital-agent-spotlight"><div class="empty-state">Selecciona un agente para ver su actividad detallada.</div></div></div>
+          <div class="panel hospital-handoff-panel"><div class="panel-head"><div><strong>Comunicaciones y traspasos</strong><small>Mensajes reales registrados entre agentes</small></div><span class="tiny-tag">HANDOFFS</span></div><div id="hospital-handoff-list" class="hospital-handoff-list"><div class="empty-state">Esperando intercambios entre agentes…</div></div></div>
+          <details class="hospital-extra-details">
+            <summary><span><b>Más información operativa</b><small>Estado de áreas, motor IA, interoperabilidad y registro de eventos</small></span><i>＋</i></summary>
+            <div class="hospital-extra-grid">
+              <div class="panel hospital-zones-panel"><div class="panel-head"><div><strong>Estado de las áreas</strong><small>Actividad, tareas y alertas por departamento</small></div><span class="tiny-tag">PULSO OPERATIVO</span></div><div id="hospital-zone-cards" class="hospital-zone-cards"><div class="empty-state">Cargando áreas del hospital…</div></div></div>
+              <div class="panel hospital-focus-panel"><div class="panel-head"><div><strong>Motor IA y recursos</strong><small>Modelo local, interoperabilidad y control operativo</small></div><span class="tiny-tag">RUNTIME</span></div><div id="hospital-focus-feed" class="hospital-focus-feed"><div class="empty-state">Esperando actividad…</div></div><p class="hospital-focus-note">El motor local se comparte entre agentes. La actividad asistencial y los cambios de estado los controla el backend determinista.</p></div>
+              <div class="panel activity-panel"><div class="panel-head"><div><strong>Últimos acontecimientos</strong><small>Eventos del hospital y de los circuitos</small></div><button class="text-btn" data-goto="activity">Ver registro completo ↗</button></div><div id="mini-events" class="mini-events"></div></div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="view area" id="view-agents">
+        <div class="page-heading"><i aria-hidden="true" class="pportrait guide" style="background-position:100.0% 0%"></i><div class="area-copy"><h1>Agentes y comités</h1><p>Elige dos especialistas para investigar una duda. Podrás revisar sus conclusiones y decidir en tu despacho.</p></div><div class="metric-chip"><strong id="agent-mission-total">0</strong><small>comités registrados</small></div></div>
+        <div class="area-tabs" role="group" aria-label="Contenido"><button data-pane="new" aria-controls="agents-new-pane" aria-pressed="true">Convocar comité</button><button data-pane="meetings" aria-controls="agents-meetings-pane" aria-pressed="false">Seguimiento</button><button data-pane="alerts" aria-controls="agents-alerts-pane" aria-pressed="false">Alertas y calidad</button><button data-pane="memory" aria-controls="agents-memory-pane" aria-pressed="false">Experiencia</button><button data-pane="docs" aria-controls="agents-docs-pane" aria-pressed="false">Biblioteca</button></div><div class="area-pane" id="agents-new-pane"><div class="panel agent-mission-compose">
+            <div class="panel-head"><div><strong>Convocar comité de agentes</strong><small>Describe la duda y selecciona dos agentes distintos.</small></div></div>
+            <form id="agent-mission-form" class="agent-mission-form">
+              <label>Título de la misión<input id="agent-mission-title" minlength="4" maxlength="120" required value="Revisión de la actividad hospitalaria"></label>
+              <label>Objetivo<textarea id="agent-mission-objective" rows="4" minlength="12" maxlength="1200" required placeholder="Ej.: Analizad la carga de trabajo, identificad el principal cuello de botella y proponed una medida verificable."></textarea></label>
+              <label>Dominio<select id="agent-mission-domain"><option value="operations">Operaciones hospitalarias</option><option value="interop">Interoperabilidad HL7 / FHIR</option><option value="pharmacy">Farmacia e inventario sintético</option><option value="quality">Calidad y auditoría</option><option value="continuity">Continuidad tecnológica</option></select></label>
+              <div class="agent-participant-grid"><label>Especialista 1<select id="agent-participant-one"><option value="admissions">Lucía · Admisiones</option><option value="doctor" selected>Dra. Martín · Medicina</option><option value="nurse">Marcos · Enfermería</option><option value="lab">Irene · Laboratorio</option><option value="pharmacy">Pablo · Farmacia</option><option value="interop">Nora · Interoperabilidad</option><option value="it">Hugo · Sistemas</option></select></label><label>Especialista 2<select id="agent-participant-two"><option value="admissions">Lucía · Admisiones</option><option value="doctor">Dra. Martín · Medicina</option><option value="nurse">Marcos · Enfermería</option><option value="lab">Irene · Laboratorio</option><option value="pharmacy">Pablo · Farmacia</option><option value="interop" selected>Nora · Interoperabilidad</option><option value="it">Hugo · Sistemas</option></select></label></div>
+              <button class="btn btn-primary" id="agent-mission-submit" type="submit">✧ Añadir comité a la cola</button>
+              <p class="form-hint">Los agentes consultan herramientas de lectura. Si detectan una laguna de especialidad, Dirección puede incorporar automáticamente un tercer experto (máximo uno). No modifican pacientes, recursos ni inventario. La tarea de seguimiento requiere tu aprobación.</p>
+            </form>
+          </div>
+          <div class="panel agent-roster-panel"><div class="panel-head"><div><strong>Equipo de agentes</strong><small>Funciones y herramientas que puede consultar cada especialista</small></div></div><div id="agent-workbench-roster" class="agent-workbench-roster"></div></div>
+        
+        </div><div class="area-pane" id="agents-meetings-pane" hidden=""><div class="panel mission-queue-panel"><div class="panel-head"><div><strong>Estado de los comités</strong><small>El motor procesa un comité cada vez. Las decisiones pendientes se revisan en Mi despacho.</small></div></div><div class="mission-queue-stats" id="mission-queue-stats"><div><b>0</b><small>En cola</small></div><div><b>0</b><small>Deliberando</small></div><div><b>0</b><small>Dirección</small></div><div><b>1</b><small>Motor local</small></div></div><div class="mission-queue-note" id="mission-queue-note">La actividad hospitalaria continúa mientras los comités esperan su turno.</div></div>
+        <div class="panel agent-meeting-panel">
+          <div class="panel-head"><div><strong>Sala de reuniones multidisciplinar</strong><small>Los especialistas se desplazan, comparten hallazgos y contrastan sus propuestas antes de la auditoría.</small></div><span class="tiny-tag" id="agent-meeting-status">SALA DISPONIBLE</span></div>
+          <div id="agent-meeting-room" class="agent-meeting-room"><div class="meeting-room-empty"><span>◇</span><b>La sala está preparada</b><small>Cuando un comité comience, verás a los especialistas reunidos y el último intercambio.</small></div></div>
+        </div>
+        <div class="panel agent-missions-panel"><div class="panel-head"><div><strong>Comités y deliberaciones</strong><small>Propuestas, evidencias consultadas, crítica y decisión humana</small></div></div><div id="agent-mission-list" class="agent-mission-list empty-state">Todavía no se han convocado comités.</div></div>
+      </div><div class="area-pane" id="agents-alerts-pane" hidden=""><div class="panel agent-proactive-panel">
+            <div class="panel-head"><div><strong>Radar proactivo</strong><small>Revisa señales operativas con reglas locales y sin consultar el modelo.</small></div><button class="btn btn-primary" id="agent-proactive-scan" type="button">Escanear ahora</button></div>
+            <div id="agent-proactive-meta" class="form-hint">Inicializando monitor determinista…</div>
+            <div id="agent-proactive-signals" class="agent-proactive-signals"><div class="empty-state">Todavía no hay señales detectadas.</div></div>
+          </div>
+          <div class="panel agent-quality-panel">
+            <div class="panel-head"><div><strong>Calidad de deliberación</strong><small>Comprobaciones deterministas sobre las misiones guardadas</small></div></div>
+            <div id="agent-quality-summary" class="agent-quality-summary"><div class="empty-state">Todavía no hay evaluaciones.</div></div>
+          </div>
+        
+        
+          </div><div class="area-pane" id="agents-memory-pane" hidden=""><div class="panel agent-learning-panel">
+          <div class="panel-head"><div><strong>Aprendizaje y especialización</strong><small>Resultados de tareas y decisiones de Dirección incorporados a la memoria privada de cada agente</small></div></div>
+          <div id="agent-learning-cards" class="agent-learning-grid"><div class="empty-state">El historial de experiencia aparecerá cuando los agentes completen tareas o reciban decisiones de Dirección.</div></div>
+          <p class="agent-learning-note">La experiencia refleja resultados observados, no una puntuación de competencia. Se utiliza como contexto RAG; no reasigna agentes ni automatiza decisiones.</p>
+        </div>
+        <details class="area-more"><summary>Consultar la memoria de trabajo de cada agente</summary><div class="panel agent-memory-panel"><div class="panel-head"><div><strong>Memoria de los agentes</strong><small>Experiencia de trabajo persistente en SQLite · sobrevive al reinicio de la simulación</small></div></div><div id="agent-memory-list" class="agent-memory-list"></div></div>
+        </details></div><div class="area-pane" id="agents-docs-pane" hidden=""><div class="panel agent-knowledge-panel">
+          <div class="panel-head"><div><strong>Biblioteca de procedimientos</strong><small>Fragmentos breves que los agentes recuperan según su rol y la misión</small></div></div>
+          <div class="agent-knowledge-toolbar">
+            <label>Buscar en la biblioteca<input id="agent-knowledge-query" maxlength="240" value="mensaje HL7 duplicado MSH-10" placeholder="Ej.: muestra retrasada, FHIR reference, stock"></label>
+            <label>Rol<select id="agent-knowledge-agent"><option value="interop" selected>Nora · Interoperabilidad</option><option value="lab">Irene · Laboratorio</option><option value="pharmacy">Pablo · Farmacia</option><option value="nurse">Marcos · Enfermería</option><option value="admissions">Lucía · Admisiones</option><option value="doctor">Dra. Martín · Medicina</option><option value="auditor">Álex · Auditoría</option><option value="it">Hugo · Sistemas</option><option value="supervisor">Dr. Vega · Dirección</option></select></label>
+            <label>Dominio<select id="agent-knowledge-domain"><option value="interop" selected>HL7 / FHIR</option><option value="operations">Operaciones</option><option value="pharmacy">Farmacia</option><option value="quality">Calidad</option><option value="continuity">Continuidad</option></select></label>
+            <button class="btn btn-primary" id="agent-knowledge-search" type="button">Buscar fragmentos</button>
+          </div>
+          <details class="agent-knowledge-import">
+            <summary><span>＋</span> Incorporar documento a la biblioteca local</summary>
+            <form id="agent-knowledge-import-form" class="agent-knowledge-import-form">
+              <div class="agent-knowledge-import-grid">
+                <label>Título del documento<input id="agent-knowledge-import-title" minlength="3" maxlength="120" required placeholder="Ej.: Procedimiento de recepción de muestras"></label>
+                <label>Versión<input id="agent-knowledge-import-version" maxlength="20" value="1.0" required></label>
+                <label>Dominio<select id="agent-knowledge-import-domain"><option value="operations">Operaciones hospitalarias</option><option value="interop">HL7 / FHIR</option><option value="pharmacy">Farmacia</option><option value="quality">Calidad</option><option value="continuity">Continuidad tecnológica</option></select></label>
+                <label>Acceso de agentes<select id="agent-knowledge-import-agent"><option value="all">Todos los agentes</option><option value="admissions">Lucía · Admisiones</option><option value="doctor">Dra. Martín · Medicina</option><option value="nurse">Marcos · Enfermería</option><option value="lab">Irene · Laboratorio</option><option value="pharmacy">Pablo · Farmacia</option><option value="interop">Nora · Interoperabilidad</option><option value="auditor">Álex · Auditoría</option><option value="it">Hugo · Sistemas</option><option value="supervisor">Dr. Vega · Dirección</option></select></label>
+              </div>
+              <label>Contenido del documento<textarea id="agent-knowledge-import-content" rows="5" maxlength="12000" minlength="30" required placeholder="Pega aquí el texto o los fragmentos del procedimiento. Puedes separar apartados con títulos Markdown (##)."></textarea></label>
+              <div class="agent-knowledge-import-actions"><small>Se divide automáticamente en fragmentos breves. Los documentos aportados quedan marcados como no verificados. No incluyas datos personales ni información clínica real.</small><button class="btn btn-primary" id="agent-knowledge-import-submit" type="submit">Indexar documento</button></div>
+            </form>
+          </details>
+          <div id="agent-knowledge-meta" class="form-hint">Cargando índice documental local…</div>
+          <div id="agent-knowledge-results" class="agent-knowledge-results"><div class="empty-state">Selecciona un rol y busca un procedimiento.</div></div>
+          <details class="agent-knowledge-catalog"><summary>Documentos y fuentes indexadas</summary><div id="agent-knowledge-documents" class="agent-knowledge-documents"></div></details>
+          <p class="form-hint">Base de entrenamiento con procedimientos operativos sintéticos. No contiene guías clínicas ni debe utilizarse para decisiones asistenciales reales.</p>
+        </div>
+        <details class="area-more"><summary>Motor local y límites del modelo</summary><div class="agent-runtime-strip" id="agent-runtime-strip"><span>Comprobando motor de agentes…</span></div>
+        
+          </details></div></section>
+
+      
+<section class="view area" id="view-command">
+        <nav class="area-links" aria-label="Secciones relacionadas"><button data-goto="command" aria-current="page">Indicadores</button><button data-view="activity">Registro</button></nav><div class="page-heading"><i aria-hidden="true" class="pportrait guide" style="background-position:0.0% 100%"></i><div class="area-copy"><h1>Resumen del hospital</h1><p>Consulta la carga de trabajo y abre cualquier indicador para revisar los datos que lo explican.</p></div><div class="metric-chip"><strong id="analytics-updated">—</strong><small>última actualización</small></div></div>
+        <div class="area-tabs" role="group" aria-label="Contenido"><button data-pane="stats" aria-controls="command-stats-pane" aria-pressed="true">Rendimiento</button><button data-pane="network" aria-controls="command-network-pane" aria-pressed="false">Red de agentes</button></div><div class="area-pane" id="command-stats-pane"><div class="analytics-kpis" id="analytics-kpis"></div>
+        <div class="analytics-layout"><div class="panel"><div class="panel-head"><div><strong>Carga por departamento</strong><small>Cola, ejecución y tareas completadas</small></div></div><div id="department-metrics" class="department-metrics"></div></div><div class="panel"><div class="panel-head"><div><strong>Interoperabilidad</strong><small>Mensajes aceptados y recursos FHIR</small></div></div><div id="interop-metrics" class="interop-metrics"></div></div></div>
+        <div class="panel full-panel"><div class="panel-head"><div><strong>Calidad de servicio</strong><small>Los tiempos se calculan solo cuando existen marcas temporales válidas.</small></div></div><div id="queue-performance" class="queue-performance"></div></div>
+      </div><div class="area-pane" id="command-network-pane" hidden=""><div class="panel agent-network-panel">
+          <div class="panel-head"><div><strong>Red de colaboración entre agentes</strong><small>Selecciona un agente para ver su ficha. Las flechas resumen los últimos 40 mensajes.</small></div></div>
+          <div class="agent-network-layout">
+            <div class="agent-network-map-wrap">
+              <div class="agent-network-map" id="agent-network-map" aria-label="Mapa de comunicaciones entre agentes"><div class="empty-state">Cargando red de colaboración…</div></div>
+              <div class="agent-network-legend"><span><i class="network-legend-dot sent"></i> Mensaje registrado</span><span><i class="network-legend-dot idle"></i> Sin comunicación reciente</span><span><i class="network-legend-dot director"></i> Dirección / auditoría</span></div>
+              <div class="network-mobile-hint">Desliza horizontalmente para explorar la red completa <span>→</span></div>
+            </div>
+            <aside class="agent-network-side">
+              <div class="agent-network-stats"><div><strong id="network-message-count">0</strong><small>mensajes</small></div><div><strong id="network-agent-count">0</strong><small>agentes conectados</small></div><div><strong id="network-mission-count">0</strong><small>comités</small></div></div>
+              <div class="agent-network-feed-head"><strong>Últimas comunicaciones</strong><small>Mensajería persistente</small></div>
+              <div id="agent-network-feed" class="agent-network-feed"><div class="empty-state">Todavía no hay comunicaciones entre agentes.</div></div>
+              <button class="text-btn agent-network-all" data-goto="activity" data-open-pane="mail">Abrir buzón de agentes ↗</button>
+            </aside>
+          </div>
+        </div>
+        </div></section>
+
+      
+<section class="view area" id="view-pharmacy">
+        <div class="page-heading"><i aria-hidden="true" class="pportrait guide" style="background-position:33.333333333333336% 50%"></i><div class="area-copy"><h1>Farmacia</h1><p>Comprueba las existencias antes de reservar. Las reservas reducen el disponible hasta que se dispensan o se liberan.</p></div><div class="metric-chip"><strong id="pharmacy-low-count">0</strong><small>artículos bajo mínimo</small></div></div>
+        <div class="area-tabs" role="group" aria-label="Contenido"><button data-pane="inventory" aria-controls="pharmacy-inventory-pane" aria-pressed="true">Existencias</button><button data-pane="orders" aria-controls="pharmacy-orders-pane" aria-pressed="false">Ajustes y reservas</button><button data-pane="moves" aria-controls="pharmacy-moves-pane" aria-pressed="false">Movimientos</button></div><div class="area-pane" id="pharmacy-inventory-pane"><div class="panel pharmacy-inventory-panel"><div class="panel-head"><div><strong>Inventario disponible</strong><small>Stock físico, reservado y disponible</small></div></div><div class="area-search"><input type="search" data-find="pharmacy-items" aria-label="Buscar un artículo" placeholder="Buscar un artículo"><output aria-live="polite"></output></div><div id="pharmacy-items" class="pharmacy-items"></div></div>
+        </div><div class="area-pane" id="pharmacy-orders-pane" hidden=""><div class="pharmacy-layout"><div class="panel"><div class="panel-head"><div><strong>Entrada / ajuste de stock</strong><small>Los ajustes negativos no pueden consumir unidades reservadas.</small></div></div><form id="pharmacy-stock-form" class="pharmacy-form"><label>Artículo<select id="pharmacy-stock-item" required></select></label><label>Unidades (+ entrada / − ajuste)<input id="pharmacy-stock-quantity" type="number" step="1" min="-10000" max="10000" required value="5"></label><label>Motivo<input id="pharmacy-stock-reason" maxlength="300" minlength="3" required placeholder="Recepción de material sintético"></label><button class="btn btn-primary" type="submit">Registrar movimiento</button></form></div>
+          <div class="panel"><div class="panel-head"><div><strong>Nueva reserva</strong><small>Comprueba stock disponible antes de reservar.</small></div></div><form id="pharmacy-reservation-form" class="pharmacy-form"><label>Artículo<select id="pharmacy-reserve-item" required></select></label><label>Unidades<input id="pharmacy-reserve-quantity" type="number" min="1" max="1000" value="1" required></label><label>Orden / referencia<input id="pharmacy-order-id" maxlength="100" required placeholder="ORD-DEMO-002"></label><div class="pharmacy-form-row"><label>Paciente<input id="pharmacy-patient-id" maxlength="64" placeholder="P-000124"></label><label>Episodio<input id="pharmacy-encounter-id" maxlength="64" placeholder="E-000124"></label></div><button class="btn btn-primary" type="submit">Reservar existencias</button></form></div></div>
+        <div class="panel"><div class="panel-head"><div><strong>Reservas y dispensaciones</strong><small>Las dispensaciones consumen stock; las cancelaciones liberan la reserva.</small></div></div><div id="pharmacy-reservations" class="pharmacy-reservations"></div></div>
+        </div><div class="area-pane" id="pharmacy-moves-pane" hidden=""><div class="panel"><div class="panel-head"><div><strong>Libro de movimientos</strong><small>Registro persistente de entradas, reservas, liberaciones y dispensaciones.</small></div></div><div id="pharmacy-movements" class="pharmacy-movements"></div></div>
+      </div></section>
+
+      
+<section class="view area" id="view-scenarios">
+        <nav class="area-links" aria-label="Secciones relacionadas"><button data-goto="incidents">Incidencias</button><button data-goto="scenarios" aria-current="page">Escenarios</button></nav><div class="page-heading"><i aria-hidden="true" class="pportrait guide" style="background-position:33.333333333333336% 0%"></i><div class="area-copy"><h1>Escenarios de práctica</h1><p>Inicia un episodio completo. Cada variante añade un ejercicio al finalizar el recorrido habitual.</p></div><div class="metric-chip"><strong>4</strong><small>perfiles disponibles</small></div></div>
+        <div id="scenario-cards" class="scenario-cards"></div>
+        <p class="form-hint">Los escenarios reutilizan el circuito asistencial existente. No simulan todavía una afluencia continua de múltiples pacientes; las incidencias se inyectan tras completar el episodio y, cuando corresponde, requieren aprobación humana.</p>
+      </section>
+
+      
+<section class="view area" id="view-operations">
+        <div class="page-heading"><i aria-hidden="true" class="pportrait guide" style="background-position:66.66666666666667% 0%"></i><div class="area-copy"><h1>Camas y agenda</h1><p>Consulta las camas libres, gestiona la limpieza o traslada un episodio abierto. En Agenda puedes reservar una consulta.</p></div><div class="ops-heading-metrics"><div class="metric-chip"><strong id="beds-occupied">0</strong><small>camas ocupadas</small></div><div class="metric-chip"><strong id="beds-available">0</strong><small>disponibles</small></div><div class="metric-chip"><strong id="appointments-total">0</strong><small>citas registradas</small></div></div></div>
+        
+          <div class="area-tabs" role="group" aria-label="Contenido"><button data-pane="beds" aria-controls="operations-beds-pane" aria-pressed="true">Camas y traslados</button><button data-pane="agenda" aria-controls="operations-agenda-pane" aria-pressed="false">Agenda</button></div><div class="area-pane" id="operations-beds-pane"><div class="panel beds-panel"><div class="panel-head"><div><strong>Mapa de camas</strong><small>Hospitalización y observación</small></div></div><div id="bed-grid" class="bed-grid"></div></div>
+          <div class="panel transfer-panel"><div class="panel-head"><div><strong>Traslado intrahospitalario</strong><small>ADT^A02 · actualización de Encounter.location y gestión de camas</small></div></div>
+          <form id="transfer-form" class="transfer-form">
+            <label>Episodio<input id="transfer-encounter" value="E-000124" required maxlength="64"></label>
+            <label>Cama de destino<select id="transfer-target" required><option value="">Selecciona una cama disponible</option></select></label>
+            <button class="btn btn-primary" type="submit">⇢ Trasladar paciente</button>
+          </form>
+          <p class="form-hint">El traslado marca la cama anterior para limpieza, actualiza la nueva ubicación del Encounter, emite ADT^A02 y crea una tarea de acondicionamiento.</p>
+        </div>
+      </div><div class="area-pane" id="operations-agenda-pane" hidden=""><div class="panel schedule-panel"><div class="panel-head"><div><strong>Programar una cita</strong><small>Genera SIU^S12 y FHIR Appointment</small></div></div>
+            <form id="appointment-form" class="appointment-form">
+              <label>Paciente<input id="appt-patient" name="patient_id" value="P-000124" required maxlength="64"></label>
+              <label>Profesional<select id="appt-practitioner" name="practitioner_id"><option value="DR-0001">Dra. Ana Martín</option></select></label>
+              <label>Ubicación<select id="appt-location" name="location_id"><option value="CONSULT-01">Consulta 1</option><option value="MED-201">Habitación 201</option><option value="MED-202">Habitación 202</option></select></label>
+              <div class="appointment-dates"><label>Inicio<input id="appt-start" name="start" type="datetime-local" required></label><label>Fin<input id="appt-end" name="end" type="datetime-local" required></label></div>
+              <label>Motivo<input id="appt-reason" name="reason" value="Consulta de seguimiento" required maxlength="160"></label>
+              <button class="btn btn-primary" type="submit">＋ Programar cita</button>
+              <p class="form-hint">Solo se admiten pacientes y profesionales existentes en el repositorio local. Los conflictos de profesional o sala se rechazan.</p>
+            </form>
+            <div class="appointments-head"><strong>Citas programadas</strong></div>
+            <div id="appointment-list" class="appointment-list empty-state">Todavía no hay citas.</div>
+          </div>
+        
+        </div></section>
+
+      
+<section class="view area" id="view-tasks">
+        <div class="page-heading"><i aria-hidden="true" class="pportrait guide" style="background-position:0.0% 0%"></i><div class="area-copy"><h1>Tareas del equipo</h1><p>Asigna un encargo a un agente. Pulsa Procesar en la cola para ejecutarlo y consultar el resultado.</p></div><div class="ops-heading-metrics"><div class="metric-chip"><strong id="tasks-queued">0</strong><small>en cola</small></div><div class="metric-chip"><strong id="tasks-active">0</strong><small>en curso</small></div><div class="metric-chip"><strong id="tasks-completed">0</strong><small>completadas</small></div></div></div>
+        <div class="tasks-layout">
+          <div class="panel task-create-panel"><div class="panel-head"><div><strong>Crear tarea</strong><small>Asignación manual a un agente operativo</small></div></div>
+            <form id="task-form" class="task-form">
+              <label>Título<input id="task-title" required minlength="3" maxlength="140" placeholder="Ej. Revisar solicitud pendiente"></label>
+              <label>Descripción<textarea id="task-description" rows="3" maxlength="800" placeholder="Contexto y resultado esperado…"></textarea></label>
+              <label>Agente responsable<select id="task-assignee"><option value="admissions">Lucía · Admisiones</option><option value="doctor">Dra. Martín · Medicina</option><option value="nurse" selected>Marcos · Enfermería</option><option value="lab">Irene · Laboratorio</option><option value="pharmacy">Pablo · Farmacia</option><option value="interop">Nora · Interoperabilidad</option><option value="it">Hugo · Sistemas</option></select></label>
+              <label>Prioridad<select id="task-priority"><option value="routine">Rutinaria</option><option value="urgent">Urgente</option><option value="asap">Lo antes posible</option><option value="stat">Inmediata</option></select></label>
+              <div class="task-form-row"><label>Paciente (opcional)<input id="task-patient" maxlength="64" placeholder="P-000124"></label><label>Episodio (opcional)<input id="task-encounter" maxlength="64" placeholder="E-000124"></label></div>
+              <button class="btn btn-primary" type="submit">＋ Añadir a la cola</button>
+              <p class="form-hint">Las tareas no ejecutan acciones clínicas reales. Los agentes generan una revisión operativa y dejan un resumen auditable.</p>
+            </form>
+          </div>
+          <div class="panel task-queue-panel"><div class="panel-head"><div><strong>Tareas hospitalarias</strong><small>Prioridad, responsable, intentos y estado</small></div></div><div class="area-search"><input type="search" data-find="task-list" aria-label="Buscar por tarea, agente o estado" placeholder="Buscar por tarea, agente o estado"><output aria-live="polite"></output></div><div id="task-list" class="task-list empty-state">Todavía no hay tareas.</div></div>
+        </div>
+      </section>
+
+
+      
+<section class="view area" id="view-incidents">
+        <nav class="area-links" aria-label="Secciones relacionadas"><button data-goto="incidents" aria-current="page">Incidencias</button><button data-view="scenarios">Escenarios</button></nav><div class="page-heading"><i aria-hidden="true" class="pportrait guide" style="background-position:100.0% 50%"></i><div class="area-copy"><h1>Incidencias</h1><p>Simula un problema puntual y sigue la investigación. Si requiere autorización, recibirás una solicitud en tu despacho.</p></div><div class="metric-chip"><strong id="incident-open-count">0</strong><small>incidencias abiertas</small></div></div>
+        <div class="incidents-layout">
+          <div class="panel incident-inject-panel"><div class="panel-head"><div><strong>Simular una incidencia</strong><small>Escenarios controlados · no afectan a pacientes reales</small></div></div>
+            <form id="incident-form" class="incident-form">
+              <label>Tipo de incidencia<select id="incident-type" name="incident_type" required>
+                <option value="duplicate_hl7">Mensaje HL7 duplicado</option>
+                <option value="lab_delay">Resultado de laboratorio retrasado</option>
+                <option value="bed_capacity">Capacidad de camas limitada</option>
+                <option value="identity_mismatch">Discrepancia de identidad</option>
+                <option value="fhir_validation">Recurso FHIR no válido</option>
+                <option value="system_outage">Indisponibilidad de sistema hospitalario</option>
+              </select></label>
+              <label>Contexto adicional<textarea id="incident-description" name="description" rows="3" maxlength="500" placeholder="Opcional: añade detalles para los agentes…"></textarea></label>
+              <button class="btn btn-primary" type="submit">⚑ Simular incidencia</button>
+              <p class="form-hint">Las incidencias de identidad, capacidad y disponibilidad requieren revisión humana. Las operaciones clínicas y los datos son exclusivamente ficticios.</p>
+            </form>
+            
+          </div>
+          <div class="panel incident-board-panel"><div class="panel-head"><div><strong>Tablero de incidencias</strong><small>Investigación, revisión por pares y decisión</small></div></div><div class="area-search"><input type="search" data-find="incident-list" aria-label="Buscar en las incidencias" placeholder="Buscar en las incidencias"><output aria-live="polite"></output></div><div id="incident-list" class="incident-list empty-state">Sin incidencias. Simula una para ver la investigación.</div></div>
+        </div>
+        <div class="panel postmortem-panel"><div class="panel-head"><div><strong>Informes post-incidencia</strong><small>Hallazgos, cronología y acciones correctivas</small></div></div><div id="postmortem-list" class="postmortem-list empty-state">Los informes aparecerán cuando se cierre una incidencia.</div></div>
+      </section>
+
+      
+<section class="view area" id="view-hl7">
+        <nav class="area-links" aria-label="Secciones relacionadas"><button data-goto="hl7" aria-current="page">Mensajes HL7</button><button data-view="fhir">Recursos FHIR<span id="fhir-count"></span></button><button data-view="mapping">Transformación</button></nav><div class="page-heading"><i aria-hidden="true" class="pportrait guide" style="background-position:66.66666666666667% 50%"></i><div class="area-copy"><h1>Mensajes HL7</h1><p>Selecciona un mensaje para revisar sus campos, la respuesta del receptor y los recursos FHIR que generó.</p></div><div class="hl7-heading-metrics"><div class="metric-chip"><strong id="hl7-total">0</strong><small>mensajes visibles</small></div><div class="metric-chip"><strong id="mllp-accepted">0</strong><small>ACK positivos</small></div><div class="metric-chip"><strong id="mllp-problems">0</strong><small>NACK / duplicados</small></div></div></div>
+        <div class="area-tabs" role="group" aria-label="Contenido"><button data-pane="inbox" aria-controls="hl7-inbox-pane" aria-pressed="true">Inspeccionar</button><button data-pane="compare" aria-controls="hl7-compare-pane" aria-pressed="false">Comparar dos mensajes</button></div><div class="area-pane" id="hl7-inbox-pane"><div class="hl7-layout"><div class="panel message-list-panel"><div class="panel-head"><div><strong>Cola de mensajes</strong><small>Selecciona un envío para ver la respuesta</small></div><span class="tiny-tag">HL7 v2.5.1</span></div><div class="area-search"><input type="search" data-find="message-list" aria-label="Buscar por tipo, origen o identificador" placeholder="Buscar por tipo, origen o identificador"><output aria-live="polite"></output></div><div id="message-list" class="message-list empty-state">Todavía no hay mensajes. Inicia una simulación.</div></div><div class="panel message-detail-panel"><div class="panel-head"><div><strong>Inspector de mensaje</strong><small id="message-detail-subtitle">Selecciona un mensaje</small></div><span id="message-status" class="status-pill neutral">SIN SELECCIÓN</span></div><div id="message-detail" class="message-detail empty-state">Los mensajes HL7 aparecerán aquí con su estructura, contenido original y ACK.</div></div></div>
+        </div><div class="area-pane" id="hl7-compare-pane" hidden=""><div class="panel full-panel compare-panel"><div class="panel-head"><div><strong>Comparador de secuencias HL7</strong><small>Localiza los cambios por segmento, campo y repetición.</small></div></div><div class="compare-controls"><label>Mensaje base<select id="diff-left"></select></label><label>Mensaje comparado<select id="diff-right"></select></label><button class="btn btn-primary" id="compare-btn">Comparar mensajes</button></div><div id="diff-summary" class="diff-summary">Selecciona dos mensajes para identificar diferencias.</div><div id="diff-results" class="diff-results"></div></div>
+      </div></section>
+
+      
+<section class="view area" id="view-fhir">
+        <nav class="area-links" aria-label="Secciones relacionadas"><button data-goto="hl7">Mensajes HL7</button><button data-goto="fhir" aria-current="page">Recursos FHIR</button><button data-goto="mapping">Transformación</button></nav><div class="page-heading"><i aria-hidden="true" class="pportrait guide" style="background-position:66.66666666666667% 50%"></i><div class="area-copy"><h1>Recursos FHIR</h1><p>Busca un paciente, episodio o resultado. Abre su ficha para consultar el origen, las referencias y las versiones.</p></div><div class="fhir-heading-actions"><div class="metric-chip"><strong id="fhir-total">0</strong><small>recursos almacenados</small></div><button class="btn btn-primary" id="export-bundle-btn">↓ Exportar Bundle</button></div></div>
+        <div class="fhir-layout"><div class="panel resource-list-panel"><div class="panel-head"><div><strong>Recursos</strong><small>Repositorio local</small></div><span class="tiny-tag">R4</span></div><div class="area-search"><input type="search" data-find="resource-list" aria-label="Buscar por tipo o identificador" placeholder="Buscar por tipo o identificador"><output aria-live="polite"></output></div><div id="resource-list" class="resource-list empty-state">Los recursos aparecerán cuando comience la actividad.</div></div><div class="panel resource-detail-panel"><div class="panel-head"><div><strong id="resource-title">Detalle del recurso</strong><small id="resource-subtitle">Selecciona un recurso</small></div><span id="resource-validity" class="status-pill neutral">—</span></div><div id="resource-detail" class="resource-detail empty-state">Inspecciona el JSON, los campos y las referencias de cada recurso.</div></div></div>
+      </section>
+
+      
+<section class="view area" id="view-mapping">
+        <nav class="area-links" aria-label="Secciones relacionadas"><button data-goto="hl7">Mensajes HL7</button><button data-goto="fhir">Recursos FHIR</button><button data-goto="mapping" aria-current="page">Transformación</button></nav><div class="page-heading"><i aria-hidden="true" class="pportrait guide" style="background-position:66.66666666666667% 50%"></i><div class="area-copy"><h1>Transformación HL7 → FHIR</h1><p>Analiza un mensaje para ver cómo se transforma cada campo. Cambiar el perfil afecta a las próximas conversiones.</p></div><div class="metric-chip"><strong id="mapping-rule-count">0</strong><small>reglas activas</small></div></div>
+        <div class="area-tabs" role="group" aria-label="Contenido"><button data-pane="trace" aria-controls="mapping-trace-pane" aria-pressed="true">Analizar mensaje</button><button data-pane="profiles" aria-controls="mapping-profiles-pane" aria-pressed="false">Perfiles y reglas</button></div><div class="area-pane" id="mapping-trace-pane"><div class="panel mapping-panel mapping-trace-panel"><div class="panel-head"><div><strong>Seguir un mensaje campo a campo</strong><small>Selecciona un mensaje HL7 para inspeccionar los valores de origen y destino</small></div></div><div class="mapping-controls"><label for="mapping-message-select">Mensaje de entrada</label><select id="mapping-message-select"></select><button class="btn btn-ghost" id="trace-mapping-btn">Analizar mensaje</button></div><div id="mapping-trace" class="mapping-trace">Todavía no hay una traza seleccionada.</div></div>
+      </div><div class="area-pane" id="mapping-profiles-pane" hidden=""><div class="panel mapping-panel"><div class="panel-head"><div><strong>Perfil de transformación</strong><small>La selección se conserva en SQLite</small></div><span class="tiny-tag">HL7 → FHIR R4</span></div><div class="mapping-controls"><label for="mapping-profile-select">Perfil activo</label><select id="mapping-profile-select"></select><button class="btn btn-primary" id="apply-mapping-btn">Aplicar perfil</button></div><div id="mapping-profile-description" class="mapping-description"></div><div class="mapping-table-wrap"><table class="mapping-table"><thead><tr><th>Recurso FHIR</th><th>Destino</th><th>Origen HL7</th><th>Transformación</th><th>Descripción</th></tr></thead><tbody id="mapping-rules"></tbody></table></div></div>
+        </div></section>
+
+      
+<section class="view area" id="view-activity">
+        <nav class="area-links" aria-label="Secciones relacionadas"><button data-goto="command">Indicadores</button><button data-goto="activity" aria-current="page">Registro</button></nav><div class="page-heading"><i aria-hidden="true" class="pportrait guide" style="background-position:0.0% 100%"></i><div class="area-copy"><h1>Registro del hospital</h1><p>Busca un episodio o un identificador de flujo para reconstruir las acciones y conversaciones más recientes.</p></div><div class="metric-chip"><strong id="activity-total">0</strong><small>eventos</small></div></div>
+        <div class="area-tabs" role="group" aria-label="Contenido"><button data-pane="events" aria-controls="activity-events-pane" aria-pressed="true">Acciones</button><button data-pane="mail" aria-controls="activity-mail-pane" aria-pressed="false">Mensajes entre agentes</button></div><div class="area-pane" id="activity-events-pane"><div class="panel full-panel"><div class="panel-head"><div><strong>Acciones del hospital</strong><small>Eventos más recientes primero · los mensajes se consultan por separado</small></div></div><div class="area-search"><input type="search" data-find="event-timeline" aria-label="Buscar por acción, agente o flujo" placeholder="Buscar por acción, agente o flujo"><output aria-live="polite"></output></div><div id="event-timeline" class="event-timeline empty-state">El registro está vacío.</div></div>
+        </div><div class="area-pane" id="activity-mail-pane" hidden=""><div class="panel full-panel agent-msg-panel"><div class="panel-head"><div><strong>Mensajería entre agentes</strong><small>Traspasos dirigidos entre departamentos</small></div></div><div class="area-search"><input type="search" data-find="agent-message-list" aria-label="Buscar por participante o texto" placeholder="Buscar por participante o texto"><output aria-live="polite"></output></div><div id="agent-message-list" class="agent-message-list empty-state">Todavía no hay mensajes entre agentes.</div></div>
+      </div></section>
+
+      
+<section class="view area" id="view-office">
+        <div class="page-heading"><i aria-hidden="true" class="pportrait guide" style="background-position:100.0% 0%"></i><div class="area-copy"><h1>Mi despacho</h1><p>Revisa las solicitudes pendientes y pide aclaraciones a los comités antes de decidir.</p></div><div class="metric-chip"><strong id="pending-count">0</strong><small>asuntos pendientes</small></div></div>
+        <div class="area-tabs" role="group" aria-label="Contenido"><button data-pane="inbox" aria-controls="office-inbox-pane" aria-pressed="true">Decisiones y consultas</button><button data-pane="mail" aria-controls="office-mail-pane" aria-pressed="false">Correo interno</button></div><div class="area-pane" id="office-inbox-pane">
+        <section id="tchat" hidden><h2>Consultar un episodio</h2>
+        <form id="tform"><select id="tpatient" aria-label="Paciente"></select><select id="tagent" aria-label="Agente"></select>
+        <input id="tquestion" maxlength="400" required placeholder="¿Qué falta para el alta?" aria-label="Pregunta"><button>Preguntar</button></form>
+        <div id="tchips"><button>¿Qué tratamiento tiene?</button><button id="optionsQuestion">¿Qué alternativas hay?</button><button>¿Por qué sigue este camino?</button><button>¿Qué diagnóstico y triaje tiene?</button><button>¿Qué visitas anteriores hay?</button><button>¿Qué has hecho?</button><button>¿Qué evidencias hay?</button><button>¿Qué falta?</button><button>¿Qué pasa si devuelvo el caso?</button></div>
+        <div id="treplies"></div><div id="tdecision"></div></section><div class="panel approvals-panel"><div class="panel-head"><div><strong>Solicitudes de autorización</strong><small>Decisiones sobre episodios e incidencias</small></div></div><div id="approval-list" class="approval-list empty-state">No hay decisiones pendientes.</div></div><div class="office-arrival-panel">
+          <div class="office-scene" aria-label="Despacho de Dirección del hospital">
+            <div class="office-visitor-stage" id="office-visitor-stage"><span class="office-empty-visitor">Tu despacho está tranquilo</span></div>
+          </div>
+          <div class="office-visit-board">
+            <div class="panel-head"><div><strong>Agentes en tu despacho</strong><small>Visitas y solicitudes de los comités</small></div><span class="tiny-tag" id="office-visit-status">SIN VISITAS</span></div>
+            <div id="office-visit-list" class="office-visit-list"><div class="empty-state">Cuando un comité necesite tu decisión, el agente acudirá aquí.</div></div>
+          </div>
+        </div>
+        </div><div class="area-pane" id="office-mail-pane" hidden=""><div class="panel mail-panel"><div class="panel-head"><div><strong>Correo interno</strong><small>Mensajes de agentes y departamentos</small></div></div><div id="mail-list" class="mail-list empty-state">No tienes mensajes.</div></div>
+      </div></section>
+
+      <footer class="app-footer"><span>HOSPITAL 24/7 · SIMULACIÓN SINTÉTICA · NO APTO PARA USO CLÍNICO</span><span>HL7 v2.5.1 <i>·</i> FHIR R4 <i>·</i> LANGGRAPH <i>·</i> BUILD 1.0.0</span></footer>
+    </main>
+  </div>
+  <div class="help-overlay" id="help-overlay" hidden>
+    <section class="help-dialog" role="dialog" aria-modal="true" aria-labelledby="help-title" aria-describedby="help-intro">
+      <header class="help-dialog-head"><div><div class="eyebrow">CENTRO DE AYUDA · HOSPITAL 24/7</div><h2 id="help-title">Guía de uso de la plataforma</h2><p id="help-intro">Qué hace cada módulo, cómo utilizarlo y qué resultados puedes esperar.</p></div><button class="help-close-btn" id="help-close-btn" type="button" aria-label="Cerrar guía">×</button></header>
+      <div class="help-dialog-body"><nav class="help-nav" id="help-nav" aria-label="Secciones de la guía"></nav><article class="help-article" id="help-article"><div class="empty-state">Selecciona un módulo para consultar su guía.</div></article></div>
+      <footer class="help-dialog-foot"><span>Entorno local · datos sintéticos · no apto para uso clínico</span><button class="btn btn-primary" id="help-close-footer" type="button">Cerrar guía</button></footer>
+    </section>
+  </div>
+  <div class="toast-stack" id="toast-stack"></div>
+  <script src="/static/servicios.js"></script>
+  <script src="/static/planta.js"></script>
+  <script src="/static/areas.js"></script>
+  <script src="/static/turno.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

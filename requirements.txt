@@ -1,0 +1,16 @@
+# Core local application
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30,<1.0
+pydantic>=2.8,<3.0
+python-dotenv>=1.0,<2.0
+
+# Multi-agent orchestration and local LLM integration
+langgraph>=0.2.31,<2.0
+langgraph-checkpoint-sqlite>=3.2.0,<4.0
+langchain-core>=0.3.0,<2.0
+langchain-ollama>=0.2.2,<2.0
+
+# Healthcare interoperability
+hl7apy>=1.3.5,<2.0
+fhir.resources>=7.1.0,<8.0
+httpx[socks]>=0.27,<1.0

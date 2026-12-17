@@ -1,0 +1,23 @@
+.playing3 .pviewport,#doll[hidden]{display:none!important}
+#planta #plegacy[aria-pressed=false],#planta #gameTools button[aria-pressed=true]{background:#285c50;color:#fff9de}
+#gameWindow{position:relative;overflow:hidden;background:#d3dfb2;aspect-ratio:1.55;min-height:320px;isolation:isolate}
+#gameCanvas,#gameTags{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#gameCanvas{cursor:grab}#gameCanvas:active{cursor:grabbing}
+#gameTags{pointer-events:none}
+#planta #gameTags button{position:absolute;left:0;top:0;white-space:nowrap;line-height:1.1;pointer-events:auto;font:700 clamp(10px,.8vw,14px)/1.2 system-ui;border-radius:20px;box-shadow:0 2px 3px #31231330;color:#41392c;background:#fff9eaea;border:1px solid #fff9e8;padding:3px 8px;max-width:31%;overflow:hidden;text-overflow:ellipsis}
+#planta #gameTags .actor{background:#21574f;color:#fffef6;border:1px solid #fffc;font-size:12px}
+#planta #gameTags .guest{background:#a94e25}
+#planta #gameTags .chosen,#planta #gameTags button:hover{background:#ffd878;color:#4c3121}
+#planta #gameTags .packet{font-size:21px;padding:1px 5px;color:#17594c;pointer-events:none}
+#gameTools,#dispatch{display:flex;align-items:center;gap:5px;padding:8px 12px;flex-wrap:wrap;background:#fdfaf0}
+#planta #gameTools strong{margin-right:auto;font: bold 16px Georgia}
+#planta #gameTools button{font-size:12px;background:#f0ecdf;text-align:center;padding:7px 10px}
+#planta #gameTools button:hover{background:#e2ebcc}
+#dispatch{flex-wrap:nowrap;font-size:13px;gap:10px;min-height:45px}
+#dispatch b{color:#226350;flex:none}#dispatch span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#planta.playing3 .pgrid{grid-template-columns:minmax(0,1fr) clamp(250px,20vw,325px)}
+#planta.wide3 .pgrid{grid-template-columns:1fr}
+#planta.wide3 .pside{height:360px}
+#planta.wide3 #gameWindow{height:74vh;aspect-ratio:auto}
+@media(max-width:1100px){#planta.playing3 .pgrid{grid-template-columns:1fr}}
+@media(max-width:650px){#gameWindow{height:54vh;aspect-ratio:auto}#planta #gameTools strong{width:100%}#planta #gameTools button{padding:7px}#dispatch{display:block}#dispatch span{display:block}}

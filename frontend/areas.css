@@ -1,0 +1,345 @@
+/* Shared workspace shell and the illustrated hospital palette */
+:root{--pine:#285947;--sage:#e7efdf;--paper:#fffdf8;--hair:#e3ddcf;--ink:#30483e;--muted:#58695f;--honey:#f9edda;--redwood:#8b452a}
+body,.main-area,.topbar{background:#faf6ed;color:var(--ink)}
+.sidebar{background:#e8eddf;border-right:1px solid #d5dacd;box-shadow:none}
+.sidebar :is(.brand strong,.nav-item,.local-head,.local-card strong,.local-meta b){color:#294d40}
+.sidebar :is(.brand small,.nav-group-label,.sidebar-label,.sidebar-version,.local-card p,.local-meta){color:#546d60}
+.sidebar :is(.local-card,.nav-item:hover){background:#fffff6aa}
+.sidebar .nav-label{font-size:14px;white-space:normal;line-height:1.35}
+.sidebar .nav-count{background:#d6e2d0;color:#315b48;font-size:12px;padding:3px 7px}
+.sidebar .nav-item.active .nav-count{background:#fff3;color:white}
+.sidebar .nav-item{gap:10px;border-radius:12px;min-height:44px}
+.sidebar .nav-icon{color:inherit}
+.sidebar .local-card{border:1px solid #d8dfce}
+.sidebar .local-meta{display:grid;grid-template-columns:34px 1fr;gap:8px;font-size:11px}
+.sidebar .local-meta b{overflow-wrap:anywhere;white-space:normal;text-align:right}
+.sidebar .sidebar-label{display:none}
+.sidebar .brand{margin-bottom:14px}
+.sidebar .nav-group-label{font-size:11px}
+.sidebar .nav-list{gap:22px}
+#start-btn,.sidebar .nav-item.active,.brand-mark{background:#346653;color:white}
+.topbar{box-shadow:none;border-color:var(--hair);gap:10px}
+.topbar .btn,.icon-btn{border:1px solid var(--hair);border-radius:11px;background:var(--paper);color:var(--pine);font-size:13px;gap:8px}
+.topbar .crumb strong,.topbar .crumb span{color:var(--pine)}
+.app-footer{gap:12px;color:#627368;font-size:11px;line-height:1.6}
+.area{font:14px/1.5 system-ui,sans-serif;color:var(--ink);overflow-wrap:anywhere;max-width:1620px}
+.area *{min-width:0}
+.area [hidden]{display:none!important}
+.area :is(p,small,.form-hint,.empty-state,.panel-head small){line-height:1.55;color:var(--muted)}
+.area :is(p,li,label,select,input,textarea,.empty-state){font-size:14px}
+.area :is(small,.form-hint,.panel-head small){font-size:13px}
+.area :is(p,ul){margin:6px 0}
+.area ul{padding-left:20px}
+.area :is(h1,h2,h3,.panel-head strong,.appointments-head strong),.help-dialog h3{font-family:Georgia,serif;color:#274d40;letter-spacing:-.025em;line-height:1.2}
+.area h3{font-size:20px;margin:10px 0}
+.area .page-heading{align-items:center;margin:0 0 20px;gap:14px}
+.area .area-copy{flex:1 1 345px}
+.area .guide{flex:0 0 72px}
+.area h1{font-size:clamp(28px,2.4vw,36px);margin:0 0 5px}
+.area .area-copy p{max-width:75ch;margin:0;font-size:15px}
+.area .metric-chip{background:#f0ede0;padding:10px 14px;display:grid;gap:3px;box-shadow:none;min-width:100px}
+.area .metric-chip strong{font:700 22px Georgia;color:var(--pine)}
+.area .metric-chip small{line-height:1.25;font-size:12px}
+.area :is(.ops-heading-metrics,.hl7-heading-metrics,.fhir-heading-actions){justify-content:start;gap:8px}
+.area .panel,.area .office-visit-board,.area .area-more,.area .scenario-card,.area .analytics-kpi{background:var(--paper);border:1px solid var(--hair);box-shadow:0 4px 12px #634c2407;border-radius:18px;margin:0 0 16px}
+.area .panel-head,.area .appointments-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:18px 20px;gap:10px;border-bottom:1px solid #ebe6da;background:none;height:auto}
+.area .panel-head>div:first-child{flex:1 1 200px}
+.area .panel-head strong,.area .appointments-head strong{font-size:21px;display:block}
+.area .panel-head small{display:block;margin-top:5px}
+.area :is(.tiny-tag,.status-pill,.diff-count,.diff-tag,.stock-warning,.stock-ok,.task-priority,.incident-severity){display:inline-block;font:650 12px/1.4 system-ui;padding:4px 9px;border-radius:12px;white-space:normal;letter-spacing:0}
+.area .tiny-tag,.area .status-pill.neutral{background:#f3efe3;color:#67583e}
+.area :is(.status-pill.success,.stock-ok){background:#e2efde;color:#27563e}
+.area :is(.status-pill.warning,.task-priority,.incident-severity,.diff-tag,.diff-count){background:var(--honey);color:#784626}
+.area :is(.stock-warning,.task-priority.stat,.critical .incident-severity,.task-error,.diff-count.removed){background:#fbe2d8;color:#8e3320}
+.area button,.area summary{font-family:inherit;cursor:pointer;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+.area button:disabled{opacity:.6;cursor:not-allowed}
+.area :is(.btn,.mini-action,.reference-link,.text-btn,.knowledge-delete-btn,.area-tabs button,.area-links button){display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;height:auto;padding:9px 14px;max-width:100%;font-size:14px;font-weight:650;border:1px solid #d9dece;border-radius:11px;color:var(--pine);background:#eff4e9;box-shadow:none}
+.area :is(.btn-primary,.btn-approve,.area-tabs button[aria-pressed=true]){background:#346653;color:white;border-color:#346653}
+.area :is(.danger,.btn-reject,.knowledge-delete-btn){background:#fff2e9;border-color:#ecd0c0;color:#914326}
+.area :is(button,summary):hover:not(:disabled){filter:brightness(.96)}
+:focus-visible,.area .agent-profile-card:focus{outline:3px solid #ba772e;outline-offset:2px}
+.area .area-tabs,.area .area-links{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:18px}
+.area .area-tabs button{background:#f2ecdf;color:#45574b;border:1px solid transparent}
+.area .area-links{margin-bottom:20px;border-bottom:1px solid var(--hair)}
+.area .area-links button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;color:#59695c;padding:9px 12px}
+.area .area-links button[aria-current]{color:var(--pine);border-color:#386855}
+#fhir-count{background:#e4eadc;border-radius:8px;padding:2px 6px;font-size:12px}
+.area :is(form,.area-search,.mapping-controls,.compare-controls,.agent-knowledge-toolbar){padding:18px 20px;display:grid;gap:15px;align-items:end}
+.area form{grid-template-columns:minmax(0,1fr)}
+.area form label,.area .compare-controls label,.area .agent-knowledge-toolbar label{display:grid;gap:6px;color:var(--ink);font-weight:600;line-height:1.5}
+.area :is(input,textarea,select){border-radius:10px;display:block;width:100%;max-width:100%;height:auto;min-height:43px;line-height:1.5;padding:10px 12px;color:#2d4138;background:#fffefa;border:1px solid #d6d5c9;font:400 14px/1.45 system-ui;text-overflow:ellipsis}
+.area textarea{resize:vertical;min-height:100px}
+.area :is(input,textarea,select):focus{outline:2px solid #91b699;border-color:#52765e}
+.area .area-search{padding-bottom:0;gap:5px}
+.area .area-search output{font-size:13px;color:var(--muted)}
+.area :is(.panel>.form-hint,.mapping-description,.diff-summary,.mission-queue-note,.agent-quality-disclaimer){padding:0 20px 16px;line-height:1.6;font-size:13px;color:var(--muted)}
+.area :is(.bed-grid,.agent-workbench-roster,.agent-learning-grid,.agent-memory-list,.pharmacy-items,.agent-proactive-signals,.agent-knowledge-results,.agent-knowledge-documents){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px;padding:18px}
+.area :is(.task-list,.incident-list,.postmortem-list,.appointment-list,.agent-mission-list,.office-visit-list,.mail-list,.approval-list,.pharmacy-reservations,.pharmacy-movements,.event-timeline,.agent-message-list,.message-list,.resource-list,.message-detail,.resource-detail,.department-metrics,.interop-metrics,.history-list){display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:12px;padding:16px;max-height:none;line-height:1.55}
+.area :is(.task-card,.incident-card,.postmortem-card,.appointment-card,.pharmacy-item,.agent-profile-card,.bed-card,.memory-card,.agent-learning-card,.agent-knowledge-doc,.agent-signal-card,.agent-knowledge-result,.office-visit-card,.mail-card,.approval-card,.agent-mission-card,.network-message,.mission-turn){border:1px solid var(--hair);border-radius:14px;padding:16px;background:#fffefa;box-shadow:none;display:flex;flex-direction:column;align-items:stretch;gap:8px;line-height:1.5}
+.area article :is(strong,b){line-height:1.4;white-space:normal;overflow:visible}
+.area article>strong,.area article>h3,.area :is(.task-card-head,.incident-card-head,.agent-profile-head,.approval-card) strong{font-size:16px;color:var(--ink)}
+.area :is(.task-card-head,.incident-card-head,.bed-card-top,.appointment-card-head,.pharmacy-item-head,.memory-card-head,.postmortem-head,.approval-top,.office-visit-card-head,.agent-mission-card-head,.agent-profile-head,.department-row-head,.scenario-card-top,.pharmacy-reservation,.agent-signal-foot){display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.area :is(.task-card-head,.incident-card-head)>div{display:grid;justify-items:start;gap:8px;flex:1 1 155px}
+.area :is(.task-meta,.incident-meta,.appointment-meta,.pharmacy-actions,.approval-actions,.task-actions,.appointment-actions,.agent-capabilities,.agent-tool-list,.office-visit-actions,.mission-decision-actions,.reference-list,.resource-summary,.diff-summary,.meeting-room-meta,.interop-types){display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;line-height:1.5}
+.area :is(.task-meta,.incident-meta,.appointment-meta,.resource-summary)>span,.area :is(.agent-tool-chip,.agent-capability,.field-chip,.mission-tools span,.agent-learning-domains span){background:#f5f1e7;border-radius:7px;color:#4f594e;padding:4px 8px;display:inline-block;font-size:12px;white-space:normal;max-width:100%;line-height:1.5}
+.area :is(.task-result,.incident-review,.incident-recommendation,.incident-evidence,.task-error,.office-agent-reply,.office-previous-reply,.mission-review,.mission-synthesis,.mission-recommendation,.mission-dialogue-summary,.mission-shared-board,.mission-live-progress,.knowledge-match,.agent-quality-empty,.agent-quality-overview){padding:14px;border-radius:12px;line-height:1.6;background:#edf3e6;color:var(--ink);font-size:14px}
+.area :is(.incident-review,.office-previous-reply,.mission-review,.mission-shared-board){background:#faf0dd}
+.area .form-hint,.area .empty-state{font-size:14px}
+.area :is(.empty-state,.network-empty){padding:22px;line-height:1.6;color:#627264}
+.area .empty-state:has(>article){padding:16px}
+.area .area-more summary{padding:18px;font-weight:650}
+.area :is(.tasks-layout,.incidents-layout,#agents-new-pane){display:grid;grid-template-columns:minmax(310px,.78fr) minmax(0,1.3fr);gap:18px;align-items:start}
+.area #agents-new-pane{grid-template-columns:minmax(340px,1fr) minmax(0,1.2fr)}
+.area .agent-workbench-roster{max-height:720px;overflow:auto;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))}
+.area .agent-profile-head{justify-content:start}
+.area .agent-profile-head>div{flex:1 1 110px}
+.area .agent-profile-head small,.area .agent-profile-head strong{display:block;white-space:normal}
+.area .pportrait:not(.guide){width:60px;flex:none}
+.area .agent-profile-card>p,.area .agent-signal-card p,.area .agent-knowledge-result p,.area .agent-mission-card p,.area .agent-learning-card p{font-size:14px;line-height:1.6}
+.area .agent-profile-card .agent-tool-list{padding-top:10px;border-top:1px dashed var(--hair)}
+.area .agent-profile-card .agent-tool-chip{background:var(--sage)}
+.area .agent-mission-form{margin:0}
+.area :is(.agent-participant-grid,.agent-knowledge-import-grid,.mission-turns,.postmortem-columns,.pharmacy-layout,.analytics-layout,.agent-knowledge-toolbar,.compare-controls,.appointment-dates,.task-form-row,.transfer-form,.agent-quality-kpis,.agent-learning-stats,.mission-queue-stats,.queue-performance,.agent-network-stats,.analytics-kpis){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.area :is(.agent-participant-grid,.agent-learning-stats,.mission-queue-stats,.agent-network-stats){grid-template-columns:repeat(auto-fit,minmax(min(100%,118px),1fr))}
+.area :is(.mission-queue-stats,.queue-performance,.agent-quality-kpis,.agent-meeting-room,.agent-network-layout){padding:18px}
+.area :is(.agent-learning-stats>div,.mission-queue-stat,.agent-network-stats>div,.queue-performance>div,.interop-stat,.stock-numbers>div){display:grid;gap:4px;padding:12px;background:#f2f4e9;border-radius:12px;color:var(--ink);line-height:1.4;align-content:center}
+.area :is(.mission-queue-stat,.agent-network-stats>div,.queue-performance>div,.interop-stat,.stock-numbers>div) :is(strong,b){font-size:21px;color:var(--pine)}
+.area .agent-runtime-strip{flex-wrap:wrap;background:var(--sage);color:#33473b;gap:9px;font-size:14px;padding:18px}
+.area .agent-runtime-strip *{font-size:13px;color:var(--ink)}
+.area .agent-mission-card :is(span,b,small),.area .agent-learning-card :is(span,b,small),.area .agent-knowledge-doc :is(b,small),.area .office-visit-card :is(b,small){font-size:13px;white-space:normal;line-height:1.5}
+.area .agent-mission-card .mission-turns{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.area .agent-mission-card :is(.mission-dialogue-round,.mission-shared-note,.mission-peer-question,.mission-peer-answer,.mission-second-round,.mission-rag-source,.mission-turn-head,.mission-review-head,.mission-synthesis-head,.mission-footer,.mission-collaboration-banner){display:flex;flex-wrap:wrap;gap:8px;padding:10px;line-height:1.55;font-size:14px}
+.area .agent-meeting-room :is(.meeting-room-scene,.meeting-room-idle,.meeting-room-empty,.meeting-whiteboard,.meeting-attendees,.meeting-attendee,.meeting-room-lower,.meeting-room-topline,.meeting-room-current){position:static;transform:none;width:auto;height:auto;min-height:0;max-height:none;display:grid;gap:10px;animation:none;color:var(--ink);background:none;box-shadow:none;border:none;padding:8px;margin:0;white-space:normal}
+.area .agent-meeting-room :is(.meeting-table,.meeting-room-topline,.meeting-room-scene:before,.meeting-room-scene:after,.meeting-attendee:before,.meeting-attendee:after){display:none}
+.area .agent-meeting-room :is(.meeting-room-idle,.meeting-room-scene){background:#f6edda;border-radius:14px}
+.area .agent-meeting-room .meeting-attendees{grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr))}
+.area .agent-meeting-room .meeting-attendee{justify-items:center;background:var(--paper);border-radius:12px}
+.area .agent-meeting-room .meeting-attendee.speaking{outline:2px solid #598463;background:#edf4e5}
+.area .agent-meeting-room :is(b,span,small){white-space:normal;overflow:visible;font-size:14px;color:var(--ink);line-height:1.5}
+.area .agent-meeting-room .meeting-room-current{background:#fffdf6;border-radius:12px;padding:14px}
+.area .agent-meeting-room .meeting-room-empty>span{display:none}
+.area .agent-meeting-room .meeting-room-empty{justify-items:center}
+/* Operations and management */
+.area .bed-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.area :is(.bed-card,.pharmacy-item){border-top:4px solid #aac3a2}
+.area :is(.cleaning,.low-stock){border-top-color:#e4ac6c}
+.area .occupied{border-top-color:#77a7b3}
+.area .blocked{border-top-color:#b88574}
+.area .bed-symbol{font-size:21px;color:#52705e}
+.area .bed-patient{padding:10px 0;border-top:1px solid var(--hair);color:var(--muted)}
+.area .bed-card button{margin-top:auto}
+.area .stock-numbers{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:auto}
+.area .stock-numbers>div{padding:10px}
+.area .stock-numbers div:nth-child(3){background:#dcecd8}
+.area .low-stock .stock-numbers div:nth-child(3){background:var(--honey)}
+.area .pharmacy-reservation small{display:block;margin:4px 0}
+.area .movement-row{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:12px;border-bottom:1px solid var(--hair)}
+.area .movement-row small{flex:1 1 240px}
+.area .movement-row b{color:var(--pine)}
+.area .scenario-card{display:flex;flex-direction:column;align-items:start;padding:22px;gap:10px}
+.area .scenario-card h3{margin:0;font-size:23px}
+.area .scenario-card button{margin-top:auto}
+.area .scenario-symbol{display:grid;place-items:center;width:44px;height:44px;font-size:24px;color:var(--pine);background:var(--sage);border-radius:14px}
+.area .scenario-card:nth-child(even) .scenario-symbol{background:var(--honey)}
+.area .analytics-kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.area .analytics-kpi{padding:18px 20px;display:grid;gap:6px;grid-template-columns:1fr auto;text-align:left;align-content:start;margin:0}
+.area .analytics-kpi:after{content:'↗';grid-area:1/2;color:#697c6e;font-size:17px}
+.area .analytics-kpi strong{font:700 33px Georgia;color:var(--pine)}
+.area .analytics-kpi small{font-weight:650;font-size:15px}
+.area .analytics-kpi span{grid-column:1/-1;color:var(--muted);font-size:13px}
+.area .analytics-kpi:nth-child(1),.area .analytics-kpi:nth-child(4){background:#ebf1df}
+.area .analytics-kpi:nth-child(3),.area .analytics-kpi:nth-child(6){background:#f9ecd9}
+.area :is(#department-metrics,#interop-metrics){display:grid;gap:12px;padding:18px}
+.area .department-row{display:grid;gap:8px}
+.area .department-track{height:8px;background:#eeeada;border-radius:10px;overflow:hidden}
+.area .department-track i{height:100%;display:block;background:#648967}
+.area .agent-network-layout{display:grid;grid-template-columns:1fr}
+.area .agent-network-map{overflow:auto;background:#f7f4e9;border-radius:12px}
+.area .agent-network-map svg{display:block;width:100%;min-width:880px}
+.area .network-node{cursor:pointer}
+.area .network-name{font:700 14px system-ui;fill:#284a3d}
+.area .network-initial{font:700 11px system-ui;fill:white}
+.area .network-dept{font:12px system-ui;fill:#4f625b}
+.area .agent-network-legend,.area .network-mobile-hint{display:none}
+.area .agent-network-feed{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.area :is(.network-message-route,.agent-message-route,.agent-network-feed-head){display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--pine)}
+.area .network-message-route small,.area .network-empty *{display:block}
+.area .agent-avatar{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border-radius:50%;color:white;font-size:13px}
+.area :is(.agent-message-row,.timeline-item){display:grid;grid-template-columns:minmax(150px,.32fr) minmax(0,1fr);gap:14px;padding:14px;border-bottom:1px solid var(--hair)}
+.area .timeline-item{grid-template-columns:72px 10px 1fr}
+.area .timeline-time{font-variant-numeric:tabular-nums;color:#596c60}
+.area .timeline-dot{display:block;width:10px;height:10px;margin-top:5px;border-radius:50%;background:#60816b}
+.area .timeline-dot.warning{background:#d69044}
+.area .timeline-dot.error{background:#b34837}
+.area .agent-message-route{align-self:start}
+.area .office-arrival-panel{align-items:start;grid-template-columns:minmax(260px,.78fr) minmax(0,1.22fr)}
+.area .office-scene{background:url(planta.png) right bottom/300% 300% no-repeat;min-height:0;aspect-ratio:1.5;border-radius:18px;border:1px solid var(--hair)}
+.area .office-scene:before,.area .office-scene:after,.area .office-visitor>i:not(.pportrait){display:none}
+.area .office-visitor-stage{display:flex;position:absolute;inset:auto 0 8%;align-items:end;justify-content:center;transform:none;width:auto;height:auto;gap:10px}
+.area .office-visitor{display:grid;justify-items:center;position:static;transform:none;width:29%;animation:none}
+.area .office-visitor .pportrait{width:100%;position:static;background-image:url(personas.png);background-size:400% 300%;height:auto}
+.area .office-visitor small,.area .office-empty-visitor{background:#285947;color:white;line-height:1.4;padding:5px 10px;font-size:13px;border-radius:12px}
+.area :is(.office-visit-reply,.office-visit-state,.office-no-visits){display:grid;grid-template-columns:1fr;gap:12px;padding:12px}
+.area .office-visit-card-head{justify-content:start}
+.area .office-visit-card-head small,.area .approval-by,.area .mail-card small,.area .approval-top small{font-size:13px;display:block;color:var(--muted)}
+.area .mail-card.unread{border-left:4px solid #54836d}
+.area .office-visit-list{max-height:none;overflow:visible}
+.area .approval-card h3{margin:0}
+/* HL7, FHIR and transformation inspectors */
+.area :is(.hl7-layout,.fhir-layout){grid-template-columns:minmax(260px,.52fr) minmax(0,1fr);align-items:start}
+.area :is(.message-list,.resource-list){max-height:68vh;overflow:auto;gap:8px;padding:12px}
+.area :is(.message-item,.resource-item){width:100%;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;align-items:center;text-align:left;background:#fffefa;border:1px solid var(--hair);color:var(--ink);padding:13px;font-size:14px}
+.area :is(.message-item,.resource-item).selected{background:#e8f1df;border-color:#759a80}
+.area :is(.type-icon,.resource-icon){grid-row:1/3;min-width:38px;display:grid;place-items:center;align-self:start;border-radius:10px;background:#f3e7d2;color:#704b26;font-weight:700;font-size:14px;padding:10px 5px}
+.area .item-copy{display:grid;gap:4px}
+.area .item-meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.area .item-meta br{display:none}
+.area .item-meta .status-pill{font-size:11px}
+.area .detail-section{display:grid;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--hair);justify-items:start}
+.area .detail-section h3{margin:6px 0;font-size:19px}
+.area table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.6}
+.area :is(td,th){text-align:left;padding:10px;vertical-align:top;border-bottom:1px solid var(--hair);white-space:normal}
+.area th{color:#375a48;background:#eef0e4}
+.area .segment-table{table-layout:fixed}
+.area .segment-table th:first-child{width:60px}
+.area .segment-name{font-weight:bold;color:#8e502d}
+.area :is(pre,code,.field-chip){font:13px/1.65 ui-monospace,Consolas,monospace}
+.area .field-chip{margin:2px;white-space:normal}
+.area pre{max-width:100%;width:100%;overflow:auto;max-height:440px;background:#f3f0e5;border:1px solid var(--hair);border-radius:12px;padding:16px;white-space:pre;color:#2d4d40}
+.area :is(.mapping-table-wrap,.mapping-trace,.diff-results){overflow-x:auto;padding:0 18px 18px}
+.area .mapping-table{min-width:740px;table-layout:fixed}
+.area .mapping-controls{grid-template-columns:auto minmax(0,1fr) auto;align-items:center}
+.area .mapping-trace-meta{padding:10px 0;font-weight:600}
+.area .history-list{padding:0;width:100%}
+.area .history-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--hair);padding:10px 0}
+.area .history-version{font-weight:700;color:var(--pine)}
+.area .history-row small{display:block}
+.area .reference-link{font-size:13px;text-align:left}
+.help-dialog,.help-dialog-head,.help-dialog-foot,.help-article{background:var(--paper);color:var(--ink)}
+.help-dialog :is(p,li,.help-article){font-size:15px;line-height:1.65}
+.help-nav{background:#eef1e6}
+@media(max-width:1250px){
+ .area :is(#agents-new-pane,.tasks-layout,.incidents-layout){grid-template-columns:1fr}
+ .area .agent-workbench-roster{max-height:none}
+ .area .network-mobile-hint{display:block;margin-top:8px}
+}
+@media(max-width:950px){
+ .area :is(.hl7-layout,.fhir-layout,.office-arrival-panel,.pharmacy-layout,.analytics-layout){grid-template-columns:1fr}
+ .area :is(.message-list,.resource-list){max-height:310px}
+ .area .office-scene{max-width:440px;width:100%;justify-self:center}
+ .area .analytics-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ .area{padding:16px 12px}
+ .area .page-heading{align-items:start;gap:10px}
+ .area .guide{flex-basis:46px}
+ .area .area-copy{flex:1 1 calc(100% - 60px)}
+ .area .area-copy p{font-size:14px}
+ .area h1{font-size:25px}
+ .area :is(.ops-heading-metrics,.hl7-heading-metrics,.fhir-heading-actions){flex:1 1 100%;gap:5px}
+ .area .metric-chip{min-width:0;padding:7px 10px;flex:1 1 85px}
+ .area .metric-chip small{font-size:12px}
+ .area :is(.mapping-controls,.scenario-cards,.compare-controls,.agent-message-row,.agent-knowledge-toolbar,.agent-knowledge-import-grid,.agent-quality-checks>div){grid-template-columns:1fr}
+ .area .timeline-item{grid-template-columns:1fr;gap:6px;padding:8px}
+ .area .timeline-line{display:none}
+ .area :is(.area-links,.area-tabs){gap:4px}
+ .area :is(.area-links,.area-tabs) button{font-size:13px;padding:8px}
+ .area :is(.agent-mission-form,.panel-head,form,.agent-workbench-roster,.agent-learning-grid,.agent-mission-list,.agent-network-layout,.task-list,.incident-list,.message-detail,.resource-detail,.area-search){padding:12px}
+ .area :is(.agent-quality-overview,.agent-learning-card-head,.agent-knowledge-doc,.agent-signal-head){display:flex;flex-wrap:wrap}
+ .area .analytics-kpi{padding:13px}
+ .area .analytics-kpi strong{font-size:25px}
+ .area .analytics-kpi:after{display:none}
+ .area :is(.agent-mission-card,.mission-turn,.office-visit-card,.mission-shared-board,.mission-review){padding:10px}
+ .topbar{height:auto;min-height:58px;padding:8px 12px;flex-wrap:wrap}
+ .topbar-leading{flex:0 1 auto}
+ .topbar .top-actions{flex:1 1 220px;gap:6px;justify-content:end}
+ .topbar .btn{font-size:12px;padding:8px}
+}
+/* Variable-length labels, active committees and mobile navigation */
+.brand .brand-mark{display:flex;align-items:center;justify-content:center;line-height:1;font-weight:800;font-family:Georgia,serif}
+.brand .brand-mark span{font-size:17px}
+.area .page-heading{flex-direction:row}
+.area .office-visitor .pportrait{border-radius:0;background-color:transparent}
+.area .office-visitor small{max-width:100%;overflow:visible;white-space:normal;text-align:center;padding:4px 6px}
+.area .agent-learning-name strong,.area .timeline-copy strong,.area .mail-card strong,.area .agent-quality-overview-copy strong{font-size:15px}
+.area :is(.agent-learning-name small,.agent-learning-domains,.agent-learning-recent small,.agent-quality-mini-stats,.agent-learning-note,.agent-signal-card,.agent-quality-checks>div,.agent-quality-empty strong,.agent-knowledge-result-meta,.agent-quality-overview-copy p){font-size:13px;white-space:normal;overflow:visible;line-height:1.55}
+.area :is(.agent-learning-card-head,.agent-profile-head,.agent-quality-mini-stats,.mission-evaluation,.mission-evaluation>div,.mission-shared-note,.mission-live-progress>div,.mission-shared-note>div,.mission-decision-result,.agent-knowledge-import-actions){display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.area .agent-learning-name{flex:1 1 124px}
+.area .agent-learning-note{padding:10px 18px}
+.area .agent-knowledge-import summary,.area .agent-mission-card summary,.area .postmortem-card summary,.area .agent-profile-card summary{font-size:14px;color:var(--pine);font-weight:650;padding:9px 0}
+.area .mission-turn>div,.area .mission-synthesis>div,.area .mission-evaluation>div,.area .mission-shared-board>div{line-height:1.5;overflow-wrap:anywhere;white-space:normal;height:auto}
+.area .mission-synthesis-head,.area .mission-review-head{justify-content:space-between}
+.area .mission-turn-head>div,.area .agent-mission-card-head>div{display:grid;gap:6px;flex:1 1 220px}
+.area .mission-turn-head strong,.area .mission-turn-head small{display:block}
+.area .agent-mission-card-head .tiny-tag{justify-self:start}
+.area .agent-mission-card-head h3{margin:0}
+.area .agent-profile-card details{margin-top:auto}
+.area .agent-knowledge-doc-main :is(b,strong,small),.area .postmortem-head small,.area .office-previous-reply span,.area .office-agent-reply span,.area .agent-network-feed-head small{display:block;white-space:normal;overflow:visible;margin-top:4px}
+.area .agent-network-feed-head{margin:10px 0}
+.area .office-arrival-panel:has(.office-no-visits) .office-visit-board{align-self:stretch}
+.area .agent-network-all{justify-self:start}
+.area .mini-action,.area .reference-link{min-height:36px;font-size:13px}
+.area .agent-profile-card .mini-action{margin-top:5px}
+.area .agent-mission-card .mission-tools{display:flex;flex-wrap:wrap;gap:5px}
+.area .agent-meeting-room .meeting-attendees .meeting-attendee{position:static;transform:none;animation:none}
+.area .agent-meeting-room .meeting-room-scene{grid-template-columns:1fr}
+.area .agent-meeting-room .meeting-room-current span{display:block;-webkit-line-clamp:unset;max-height:none}
+.area .agent-meeting-room .meeting-whiteboard b{display:block;max-width:100%}
+.area .agent-quality-kpis:has(.agent-quality-overview){grid-template-columns:1fr}
+.area .agent-profile-card .agent-tool-list{margin-top:3px}
+.area .mapping-controls select{width:100%}
+.area .timeline-copy p,.area .agent-message-copy p,.area .approval-card p,.area .mail-card p{font-size:14px}
+.area .area-tabs button:focus-visible,.area a:focus-visible{outline-offset:1px}
+.area .item-meta br{display:none}
+.area .agent-quality-empty p{max-width:52ch}
+.area .agent-mission-card .mission-summary{padding:12px;background:#f8f5ed;border-radius:12px}
+.area .mission-summary>summary{padding:4px 0}
+.area .mission-summary[open]>summary{margin-bottom:12px}
+.area .mission-summary pre{white-space:pre-wrap}
+.area .area-links button span{font-size:12px}
+@media(max-width:700px){
+ .area .guide{width:46px;max-width:46px;align-self:start}
+ .area .page-heading>.metric-chip{display:flex;gap:8px;align-items:center;padding:6px 12px}
+ .area .area-copy h1{font-size:24px}
+ .area .area-tabs button{min-height:40px}
+ .area .area-links button{padding-inline:6px}
+ .area .agent-network-stats,.area .mission-queue-stats{grid-template-columns:1fr 1fr}
+ .area .agent-quality-kpis{grid-template-columns:1fr}
+ .area .agent-message-row,.area .timeline-item{gap:6px}
+ .area .agent-profile-card,.area .agent-knowledge-doc,.area .agent-knowledge-result{padding:12px}
+ .area .agent-mission-card .mission-summary{padding:8px}
+ .area .agent-knowledge-import-actions{align-items:stretch}
+ .area .agent-knowledge-import-actions button{width:100%}
+ .area .agent-mission-card .mission-summary .mission-turns{display:grid;grid-template-columns:1fr}
+}
+.area .analytics-kpi strong,.area .analytics-kpi small{grid-column:1/-1}
+.area .analytics-kpi small{grid-column:1/2}
+.area .analytics-kpi{grid-template-columns:minmax(0,1fr) auto}
+.area summary{list-style:none}
+.area summary::-webkit-details-marker{display:none}
+.area details:not(.agent-knowledge-import)>summary:before{content:'＋';color:var(--pine);display:inline-block;margin-right:6px}
+.area details[open]:not(.agent-knowledge-import)>summary:before{content:'−'}
+.area .agent-knowledge-catalog summary,.area .agent-knowledge-result-head b,.area .agent-knowledge-result-foot,.area .agent-knowledge-result-foot small,.area .agent-knowledge-result-meta,.area .agent-knowledge-doc span,.area .agent-knowledge-import summary{font-size:14px;line-height:1.55}
+.area .knowledge-match{padding:5px 8px}
+.area .agent-meeting-room :is(.meeting-attendee,.meeting-attendee b,.meeting-room-current){max-width:100%}
+.area .agent-meeting-room .meeting-attendee small{font-size:11px}
+.area .area-search output:empty{display:none}
+.area .agent-meeting-room .meeting-room-scene{overflow:visible}
+.area .area-links #fhir-count{display:none}
+.area .agent-mission-card .mission-live-progress>div{align-items:baseline}
+.area .agent-mission-card .mission-evaluation details{width:100%}
+.area .agent-mission-card .mission-turn{min-width:0}
+.area .agent-knowledge-result-head,.area .agent-knowledge-result-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.area .agent-knowledge-result-head :is(small,span){font-size:12px}
+.area .agent-learning-stats>div{height:auto}
+.area .agent-learning-stats>div b{font-size:18px}
+.area .agent-learning-card-head .agent-learning-name strong{display:block}
+.area button.analytics-kpi:focus{outline-offset:1px}
+@media(min-width:1101px){#planta .pside{contain:size}}
+@media(max-width:700px){
+ .area .analytics-kpi{grid-template-columns:1fr}
+ .area .analytics-kpi small{grid-column:1/-1}
+ .area .agent-knowledge-result-foot{align-items:start}
+ .area .agent-learning-stats{grid-template-columns:1fr 1fr}
+ .area .agent-learning-stats>div{padding:9px}
+}
